@@ -266,7 +266,54 @@
     font-weight: 700;
     white-space: nowrap;
 }
+/* =========================================
+   RETURN PRODUCT BUTTON
+========================================= */
 
+.details-product-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.return-product-btn {
+    margin-top: 5px;
+    padding: 10px 20px;
+    background: #B8757B;
+    color: #ffffff;
+    border: 1px solid #B8757B;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.return-product-btn:hover {
+    background: #965e64;
+    border-color: #965e64;
+}
+
+.return-requested-label,
+.return-expired-label,
+.return-unavailable-label {
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.return-requested-label {
+    color: #4d9970;
+}
+
+.return-expired-label {
+    color: #bd5c5c;
+}
+
+.return-unavailable-label {
+    color: #817775;
+}
 /* =========================================
    PRICE SUMMARY
 ========================================= */

@@ -20,7 +20,6 @@ function OrderDetails() {
     const [error, setError] = useState('');
     const [cancelling, setCancelling] = useState(false);
 
-
     // FETCH ORDER DETAILS
     useEffect(() => {
 
@@ -159,6 +158,79 @@ function OrderDetails() {
     };
 
 
+    // CHECK RETURN ELIGIBILITY
+    const isReturnEligible = () => {
+
+        if (
+            order.orderStatus !== 'Delivered' ||
+            !order.deliveredAt
+        ) {
+            return false;
+        }
+
+        const deliveredDate = new Date(order.deliveredAt);
+
+        const currentDate = new Date();
+
+        const daysPassed = Math.floor(
+            (currentDate - deliveredDate) / (1000 * 60 * 60 * 24)
+        );
+
+        return daysPassed >= 0 && daysPassed <= 7;
+
+    };
+
+
+    // GET PRODUCT ID
+    const getProductId = (item) => {
+
+        if (item.product && typeof item.product === 'object') {
+            return item.product._id;
+        }
+
+        return item.product || item.productId;
+
+    };
+
+
+    // CHECK EXISTING RETURN REQUEST
+    const hasReturnRequest = (productId) => {
+
+        if (!productId || !Array.isArray(order.returnRequests)) {
+            return false;
+        }
+
+        return order.returnRequests.some((request) => {
+
+            const requestedProductId =
+                request.product?._id ||
+                request.product ||
+                request.productId;
+
+            return String(requestedProductId) === String(productId);
+
+        });
+
+    };
+
+
+    // OPEN RETURN PAGE
+    const handleReturnProduct = (productId) => {
+
+        if (!productId) {
+
+            alert('Unable to identify this product. Please contact support.');
+
+            return;
+
+        }
+
+        window.location.href =
+            `/returns?orderId=${order._id}&productId=${productId}`;
+
+    };
+
+
     // LOADING SCREEN
     if (loading || authLoading) {
 
@@ -208,6 +280,8 @@ function OrderDetails() {
     const currentStep = getCurrentStep();
 
     const address = order.shippingAddress || {};
+
+    const returnEligible = isReturnEligible();
 
 
     return (
@@ -321,32 +395,72 @@ function OrderDetails() {
 
                     <h2>Ordered Products</h2>
 
-                    {order.items?.map((item, index) => (
+                    {order.items?.map((item, index) => {
 
-                        <div
-                            className="details-product"
-                            key={item._id || index}
-                        >
+                        const productId = getProductId(item);
 
-                            <div>
+                        const alreadyRequested =
+                            hasReturnRequest(productId);
 
-                                <h3>{item.product_name}</h3>
+                        return (
 
-                                <p>
-                                    Quantity: {item.quantity}
-                                </p>
+                            <div
+                                className="details-product"
+                                key={item._id || index}
+                            >
+
+                                <div className="details-product-info">
+
+                                    <h3>{item.product_name}</h3>
+
+                                    <p>
+                                        Quantity: {item.quantity}
+                                    </p>
+
+                                    {alreadyRequested ? (
+
+                                        <span className="return-requested-label">
+                                            Return Already Requested
+                                        </span>
+
+                                    ) : returnEligible ? (
+
+                                        <button
+                                            className="return-product-btn"
+                                            onClick={() =>
+                                                handleReturnProduct(productId)
+                                            }
+                                        >
+                                            Request Return
+                                        </button>
+
+                                    ) : order.orderStatus === 'Delivered' ? (
+
+                                        <span className="return-expired-label">
+                                            Return period expired
+                                        </span>
+
+                                    ) : order.orderStatus !== 'Cancelled' ? (
+
+                                        <span className="return-unavailable-label">
+                                            Return available after delivery
+                                        </span>
+
+                                    ) : null}
+
+                                </div>
+
+                                <strong>
+                                    ₹{(
+                                        item.price * item.quantity
+                                    ).toFixed(2)}
+                                </strong>
 
                             </div>
 
-                            <strong>
-                                ₹{(
-                                    item.price * item.quantity
-                                ).toFixed(2)}
-                            </strong>
+                        );
 
-                        </div>
-
-                    ))}
+                    })}
 
                 </div>
 
