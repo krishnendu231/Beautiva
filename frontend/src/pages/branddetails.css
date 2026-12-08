@@ -1,0 +1,138 @@
+.brand-details-page {
+    min-height: 70vh;
+    background: #fffafd;
+}
+
+/* BRAND HEADER */
+
+.brand-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 65px 8%;
+    background: linear-gradient(135deg, #fff0f6, #fffafd);
+}
+
+.brand-details-logo {
+    width: 250px;
+    height: 200px;
+    background: white;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.brand-details-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.brand-details-info {
+    max-width: 500px;
+}
+
+.brand-details-info span,
+.brand-products-heading span {
+    color: #d63384;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.brand-details-info h1 {
+    font-size: 40px;
+    color: #333;
+    margin: 12px 0;
+}
+
+.brand-details-info p {
+    color: #777;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.brand-product-count {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 9px 18px;
+    border-radius: 25px;
+    background: #fce4ef;
+    color: #c21868;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* PRODUCTS */
+
+.brand-products-section {
+    max-width: 1200px;
+    margin: 55px auto;
+    padding: 0 25px 50px;
+}
+
+.brand-products-heading {
+    margin-bottom: 30px;
+}
+
+.brand-products-heading h2 {
+    font-size: 27px;
+    color: #333;
+    margin-top: 8px;
+}
+
+.brand-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.brand-details-message {
+    text-align: center;
+    padding: 60px 15px;
+    color: #777;
+    font-size: 16px;
+}
+
+.brand-details-error {
+    color: #dc3545;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .brand-products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .brand-details-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+        padding: 40px 20px;
+    }
+
+    .brand-details-logo {
+        width: 200px;
+        height: 150px;
+    }
+
+    .brand-details-info h1 {
+        font-size: 30px;
+    }
+
+    .brand-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .brand-products-heading h2 {
+        font-size: 22px;
+    }
+}

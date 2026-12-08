@@ -1,0 +1,535 @@
+/* =========================================
+   BEAUTIVA - ORDER DETAILS PAGE
+========================================= */
+
+.order-details-page {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 45px 30px 80px;
+    font-family: 'DM Sans', sans-serif;
+    color: #34302F;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.details-heading {
+    margin-bottom: 35px;
+}
+
+.back-orders {
+    display: inline-flex;
+    align-items: center;
+    color: #B8757B;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    transition: 0.3s ease;
+}
+
+.back-orders:hover {
+    color: #8f555b;
+    transform: translateX(-3px);
+}
+
+.details-heading h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 42px;
+    font-weight: 600;
+    color: #34302F;
+    margin: 0 0 12px;
+}
+
+.details-heading p {
+    color: #817775;
+    font-size: 14px;
+    margin: 5px 0;
+    line-height: 1.6;
+}
+
+.details-heading p:first-of-type {
+    font-weight: 600;
+    color: #625957;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   COMMON CARD DESIGN
+========================================= */
+
+.tracking-card,
+.details-card {
+    background: #FFFFFF;
+    border: 1px solid #eee6e1;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 22px rgba(75, 52, 45, 0.045);
+}
+
+.tracking-card h2,
+.details-card h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 27px;
+    font-weight: 600;
+    color: #34302F;
+    margin: 0 0 28px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #f0e8e3;
+}
+
+/* =========================================
+   ORDER TRACKING
+========================================= */
+
+.tracking-progress {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    margin: 42px 0 35px;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+.tracking-step {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    position: relative;
+}
+
+/* Connecting line */
+.tracking-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    height: 3px;
+    width: 100%;
+    top: 21px;
+    left: 50%;
+    background: #e9dfda;
+    border-radius: 10px;
+    z-index: 0;
+}
+
+.tracking-step.completed:not(:last-child)::after {
+    background: #B8757B;
+}
+
+/* Tracking circles */
+.tracking-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin: 0 auto 13px;
+    background: #f3eeeb;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 1px #e6dcd7;
+    color: #968b87;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+.tracking-step.completed .tracking-circle {
+    background: #B8757B;
+    color: #ffffff;
+    box-shadow: 0 0 0 4px #f8eded;
+}
+
+/* Tracking labels */
+.tracking-step p {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #928783;
+    white-space: nowrap;
+}
+
+.tracking-step.completed p {
+    color: #B8757B;
+    font-weight: 700;
+}
+
+/* Current status */
+.current-order-status {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 28px 0 0;
+    padding: 17px 20px;
+    background: #FAF7F4;
+    border: 1px solid #eadbd2;
+    border-radius: 10px;
+    color: #625957;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.current-order-status strong {
+    color: #B8757B;
+    font-weight: 700;
+}
+
+/* Cancelled order */
+.cancelled-message {
+    padding: 18px 20px;
+    background: #fff4f3;
+    border: 1px solid #f1d6d3;
+    color: #bd5c5c;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* Cancel button */
+.cancel-order-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.cancel-order-btn {
+    padding: 12px 25px;
+    background: #ffffff;
+    color: #B8757B;
+    border: 1px solid #B8757B;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cancel-order-btn:hover {
+    background: #B8757B;
+    color: #ffffff;
+}
+
+.cancel-order-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   ORDERED PRODUCTS
+========================================= */
+
+.details-product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0eae6;
+}
+
+.details-product:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.details-product h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #34302F;
+    line-height: 1.5;
+}
+
+.details-product p {
+    margin: 0;
+    color: #817775;
+    font-size: 13px;
+}
+
+.details-product > strong {
+    color: #34302F;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   PRICE SUMMARY
+========================================= */
+
+.details-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f1ebe7;
+    font-size: 14px;
+}
+
+.details-price-row:last-child {
+    border-bottom: none;
+}
+
+.details-price-row span:first-child {
+    color: #817775;
+}
+
+.details-price-row span:last-child,
+.details-price-row strong {
+    color: #34302F;
+    font-weight: 600;
+    text-align: right;
+}
+
+.details-price-row.discount span:last-child {
+    color: #4d9970;
+}
+
+.details-price-row.final-price {
+    margin-top: 8px;
+    padding-top: 19px;
+    border-top: 1px solid #e8dcd5;
+    border-bottom: none;
+}
+
+.details-price-row.final-price span {
+    color: #34302F;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.details-price-row.final-price span:last-child {
+    color: #B8757B;
+    font-size: 20px;
+}
+
+/* =========================================
+   DELIVERY ADDRESS
+========================================= */
+
+.delivery-details {
+    padding: 20px;
+    background: #FAF7F4;
+    border: 1px solid #eee3dc;
+    border-radius: 10px;
+}
+
+.delivery-details h3 {
+    margin: 0 0 12px;
+    color: #34302F;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.delivery-details p {
+    margin: 7px 0;
+    color: #817775;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   PAYMENT INFORMATION
+========================================= */
+
+.payment-card .details-price-row strong {
+    color: #B8757B;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+/* =========================================
+   LOADING AND ERROR MESSAGE
+========================================= */
+
+.order-details-message {
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    color: #625957;
+    font-size: 15px;
+    gap: 15px;
+}
+
+.order-details-message h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 30px;
+    color: #34302F;
+}
+
+.order-details-message a {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #B8757B;
+    color: #ffffff;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+    .order-details-page {
+        padding: 35px 20px 60px;
+    }
+
+    .details-heading h1 {
+        font-size: 36px;
+    }
+
+    .tracking-card,
+    .details-card {
+        padding: 23px 20px;
+    }
+
+    .tracking-progress {
+        padding: 0;
+    }
+
+    .tracking-circle {
+        width: 39px;
+        height: 39px;
+        font-size: 12px;
+    }
+
+    .tracking-step:not(:last-child)::after {
+        top: 18px;
+    }
+
+    .tracking-step p {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 480px) {
+
+    .order-details-page {
+        padding: 28px 14px 45px;
+    }
+
+    .details-heading {
+        margin-bottom: 25px;
+    }
+
+    .details-heading h1 {
+        font-size: 32px;
+    }
+
+    .details-heading p {
+        font-size: 12px;
+    }
+
+    .tracking-card,
+    .details-card {
+        padding: 20px 14px;
+        border-radius: 11px;
+        margin-bottom: 17px;
+    }
+
+    .tracking-card h2,
+    .details-card h2 {
+        font-size: 23px;
+        margin-bottom: 23px;
+    }
+
+    .tracking-progress {
+        margin: 32px 0 25px;
+        padding: 0;
+    }
+
+    .tracking-circle {
+        width: 33px;
+        height: 33px;
+        font-size: 11px;
+        margin-bottom: 10px;
+    }
+
+    .tracking-step:not(:last-child)::after {
+        top: 15px;
+        height: 2px;
+    }
+
+    .tracking-step p {
+        font-size: 10px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .current-order-status {
+        padding: 13px;
+        font-size: 12px;
+    }
+
+    .details-product {
+        gap: 10px;
+    }
+
+    .details-product h3 {
+        font-size: 13px;
+    }
+
+    .details-product p {
+        font-size: 12px;
+    }
+
+    .details-product > strong {
+        font-size: 13px;
+    }
+
+    .details-price-row {
+        font-size: 12px;
+    }
+
+    .details-price-row.final-price span {
+        font-size: 14px;
+    }
+
+    .details-price-row.final-price span:last-child {
+        font-size: 17px;
+    }
+
+    .delivery-details {
+        padding: 15px;
+    }
+
+    .delivery-details p {
+        font-size: 12px;
+    }
+
+    .cancel-order-btn {
+        width: 100%;
+    }
+
+    .cancel-order-section {
+        justify-content: stretch;
+    }
+}

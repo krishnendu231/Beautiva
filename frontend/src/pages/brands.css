@@ -1,0 +1,119 @@
+.brands-page {
+    min-height: 70vh;
+    background: #fffafd;
+    padding-bottom: 60px;
+}
+
+/* HEADER */
+
+.brands-header {
+    text-align: center;
+    padding: 65px 20px 45px;
+    background: linear-gradient(135deg, #fff0f6, #fff8fb);
+}
+
+.brands-subtitle {
+    color: #d63384;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.brands-header h1 {
+    font-size: 36px;
+    color: #333;
+    margin: 15px 0;
+}
+
+.brands-header p {
+    color: #777;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+/* SEARCH */
+
+.brands-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 13px 18px;
+    background: white;
+    border: 1px solid #f0d5e2;
+    border-radius: 30px;
+    color: #d63384;
+    box-shadow: 0 4px 15px rgba(214, 51, 132, 0.07);
+}
+
+.brands-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+    color: #333;
+}
+
+/* BRANDS CONTENT */
+
+.brands-content {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+.brands-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.brands-section-heading h2 {
+    color: #333;
+    font-size: 25px;
+}
+
+.brands-section-heading span {
+    color: #d63384;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.brands-message {
+    text-align: center;
+    padding: 50px 15px;
+    color: #777;
+    font-size: 16px;
+}
+
+.brands-error {
+    color: #dc3545;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .brands-header {
+        padding: 45px 15px 35px;
+    }
+
+    .brands-header h1 {
+        font-size: 27px;
+    }
+
+    .brands-header p {
+        font-size: 14px;
+    }
+
+    .brands-content {
+        padding: 0 15px;
+        margin: 30px auto;
+    }
+
+    .brands-section-heading h2 {
+        font-size: 21px;
+    }
+}

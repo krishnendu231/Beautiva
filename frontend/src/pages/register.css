@@ -1,0 +1,129 @@
+.register-container {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background: #fff5f8;
+}
+
+.register-box {
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.register-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-heading h1 {
+    color: #d63384;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.register-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+.register-name-row {
+    display: flex;
+    gap: 15px;
+}
+
+.register-name-row .register-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.register-input {
+    margin-bottom: 18px;
+}
+
+.register-input label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+}
+
+.register-input input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.register-input input:focus {
+    border-color: #d63384;
+}
+
+.register-btn {
+    width: 100%;
+    padding: 14px;
+    background: #d63384;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-btn:hover {
+    background: #b8256d;
+}
+
+.register-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.register-error {
+    color: #dc3545;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.register-login {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+}
+
+.register-login a {
+    color: #d63384;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-login a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+    .register-box {
+        padding: 25px;
+    }
+
+    .register-name-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .register-heading h1 {
+        font-size: 25px;
+    }
+}

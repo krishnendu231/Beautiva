@@ -1,0 +1,160 @@
+.about-page {
+    color: #444;
+    background: #fff;
+}
+
+/* HERO */
+
+.about-hero {
+    padding: 100px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff0f5, #ffe0eb);
+}
+
+.about-label {
+    color: #e75480;
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.about-hero h1 {
+    font-size: 48px;
+    color: #333;
+    margin: 20px 0;
+}
+
+.about-hero h1 span {
+    color: #e75480;
+}
+
+.about-hero > p:last-child {
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.8;
+    color: #666;
+}
+
+/* STORY */
+
+.about-section {
+    padding: 75px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.about-content {
+    max-width: 850px;
+    text-align: center;
+}
+
+.about-content h2,
+.about-why h2 {
+    color: #e75480;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.about-content p {
+    line-height: 1.9;
+    margin-bottom: 15px;
+    color: #666;
+}
+
+/* MISSION AND VISION */
+
+.about-values {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 75px;
+}
+
+.about-value-card {
+    padding: 35px;
+    background: #fff5f8;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #ffe0eb;
+}
+
+.about-value-card h2 {
+    color: #e75480;
+    margin-bottom: 15px;
+}
+
+.about-value-card p {
+    color: #666;
+    line-height: 1.8;
+}
+
+/* WHY BEAUTIVA */
+
+.about-why {
+    padding: 70px 20px;
+    background: #fff8fb;
+    text-align: center;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 35px auto 0;
+}
+
+.about-features div {
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.about-features h3 {
+    color: #e75480;
+    margin-bottom: 12px;
+}
+
+.about-features p {
+    color: #666;
+    line-height: 1.7;
+}
+
+/* CLOSING */
+
+.about-closing {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.about-closing h2 {
+    color: #e75480;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.about-closing p {
+    color: #666;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .about-hero h1 {
+        font-size: 34px;
+    }
+
+    .about-values {
+        grid-template-columns: 1fr;
+    }
+
+    .about-features {
+        grid-template-columns: 1fr;
+    }
+
+}

@@ -1,0 +1,276 @@
+.checkout-page {
+    padding: 45px 8%;
+    background: #fffafa;
+    min-height: 70vh;
+}
+
+.checkout-page h1 {
+    margin-bottom: 30px;
+}
+
+.checkout-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.checkout-form,
+.checkout-summary {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.checkout-form h2,
+.checkout-summary h2 {
+    margin-bottom: 20px;
+}
+
+.checkout-form input:not([type="radio"]),
+.checkout-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+    border-color: #d63384;
+}
+
+.checkout-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    cursor: pointer;
+}
+
+.payment-option input {
+    accent-color: #d63384;
+}
+
+.place-order-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    background: #d63384;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.place-order-button:hover {
+    background: #b8206c;
+}
+
+.place-order-button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+.checkout-item,
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.checkout-total {
+    font-size: 17px;
+}
+
+@media(max-width: 800px) {
+    .checkout-container {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-page {
+        padding: 30px 5%;
+    }
+}
+/* SAVED ADDRESS SECTION */
+
+.checkout-address-section {
+    background: #fff;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.checkout-address-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.checkout-address-list {
+    display: grid;
+    gap: 15px;
+}
+
+.checkout-address-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.checkout-address-card.selected {
+    border: 2px solid #e75480;
+    background: #fff8fa;
+}
+
+.checkout-address-card input {
+    margin-top: 5px;
+    accent-color: #e75480;
+}
+
+.checkout-address-card p {
+    margin: 7px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.checkout-address-card span {
+    display: inline-block;
+    margin: 8px 8px 0 0;
+    color: #e75480;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.checkout-address-card .checkout-default {
+    color: #168b45;
+}
+
+.checkout-add-address {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 12px 18px;
+    border: 1px solid #e75480;
+    background: white;
+    color: #e75480;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.checkout-add-address:hover {
+    background: #fff0f4;
+}
+/* COUPON SECTION */
+
+.coupon-section {
+    margin: 25px 0;
+    padding: 18px;
+    background: #fff7fa;
+    border: 1px solid #f4d5e0;
+    border-radius: 10px;
+}
+
+.coupon-section h3 {
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 17px;
+}
+
+.coupon-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.coupon-input-group input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    text-transform: uppercase;
+}
+
+.coupon-input-group input:focus {
+    border-color: #e75480;
+}
+
+.apply-coupon-button,
+.remove-coupon-button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    background: #e75480;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.apply-coupon-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.remove-coupon-button {
+    background: #555;
+}
+
+.coupon-success {
+    margin-top: 12px;
+    color: #168b45;
+    font-size: 14px;
+}
+
+.coupon-error {
+    margin-top: 12px;
+    color: #d32f2f;
+    font-size: 14px;
+}
+
+.checkout-price-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    color: #555;
+}
+
+.discount-row {
+    color: #168b45;
+    font-weight: 600;
+}
+
+.address-error {
+    color: #d32f2f;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 480px) {
+    .coupon-input-group {
+        flex-direction: column;
+    }
+
+    .coupon-input-group button {
+        width: 100%;
+    }
+}

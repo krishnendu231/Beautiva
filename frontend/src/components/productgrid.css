@@ -1,0 +1,148 @@
+/* =================================
+   TRENDING PRODUCTS SECTION
+================================= */
+
+.trending-section {
+    padding: 80px 5%;
+    background: #FFFFFF;
+    margin: 0;
+}
+
+/* PRODUCT SECTION HEADING */
+.trending-section .section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    margin-bottom: 50px;
+}
+
+.trending-section .section-heading p {
+    color: #B8757B;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.trending-section .section-heading h2 {
+    color: #34302F;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.trending-section .section-heading span {
+    color: #817775;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* DECORATIVE LINE */
+.trending-section .section-heading::after {
+    content: "";
+    width: 55px;
+    height: 3px;
+    background: #C98F91;
+    border-radius: 5px;
+    margin-top: 8px;
+}
+
+/* PRODUCT GRID */
+.trending-section .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+/* MESSAGES */
+.trending-section .products-message {
+    text-align: center;
+    padding: 35px 10px;
+    color: #817775;
+}
+
+.trending-section .error-message {
+    color: #C0392B;
+}
+
+/* VIEW ALL */
+.trending-section .view-all {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.trending-section .view-all a {
+    display: inline-block;
+    text-decoration: none;
+    color: #B8757B;
+    border: 1px solid #C98F91;
+    padding: 13px 35px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.trending-section .view-all a:hover {
+    background: #B8757B;
+    color: white;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 992px) {
+    .trending-section {
+        padding: 65px 4%;
+    }
+
+    .trending-section .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .trending-section .section-heading h2 {
+        font-size: 30px;
+    }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+    .trending-section {
+        padding: 48px 5%;
+    }
+
+    .trending-section .section-heading {
+        gap: 10px;
+        margin-bottom: 35px;
+    }
+
+    .trending-section .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .trending-section .section-heading span {
+        font-size: 13px;
+    }
+
+    .trending-section .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 13px;
+    }
+
+    .trending-section .view-all {
+        margin-top: 35px;
+    }
+}

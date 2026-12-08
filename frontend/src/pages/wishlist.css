@@ -1,0 +1,143 @@
+.wishlist-page {
+    padding: 45px 8%;
+    min-height: 70vh;
+    background: #fffafa;
+}
+
+.wishlist-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.wishlist-heading h1 {
+    margin: 12px 0;
+    color: #292329;
+}
+
+.wishlist-heading p {
+    color: #777;
+}
+
+.wishlist-empty {
+    text-align: center;
+    padding: 65px 20px;
+    background: white;
+    border-radius: 12px;
+}
+
+.wishlist-empty h2 {
+    margin: 15px 0;
+}
+
+.wishlist-empty p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.wishlist-empty a {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #d63384;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.wishlist-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    transition: transform 0.3s;
+}
+
+.wishlist-card:hover {
+    transform: translateY(-5px);
+}
+
+.wishlist-image {
+    position: relative;
+    background: #fff5f8;
+    height: 230px;
+}
+
+.wishlist-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 15px;
+}
+
+.wishlist-remove {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: none;
+    background: white;
+    color: #d63384;
+    padding: 9px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.wishlist-info {
+    padding: 18px;
+}
+
+.wishlist-info p {
+    color: #d63384;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.wishlist-info h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.wishlist-info h4 {
+    color: #d63384;
+    margin-bottom: 15px;
+}
+
+.wishlist-cart-button {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    background: #d63384;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.wishlist-cart-button:hover {
+    background: #b8206c;
+}
+
+@media(max-width: 1000px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 450px) {
+    .wishlist-grid {
+        grid-template-columns: 1fr;
+    }
+}

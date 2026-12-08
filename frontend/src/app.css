@@ -1,0 +1,46 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.app-container h1 {
+  font-size: 42px;
+  color: #e75480;
+  margin-bottom: 15px;
+}
+
+.app-container p {
+  font-size: 18px;
+  color: #666;
+}
+.brand-section {
+    padding: 70px 8%;
+    background: #ffffff;
+}
+
+.brand-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 1000px) {
+    .brand-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .brand-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .brand-section {
+        padding: 45px 5%;
+    }
+}

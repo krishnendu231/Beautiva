@@ -1,0 +1,255 @@
+/* =================================
+   POPULAR BEAUTY BRANDS
+================================= */
+
+.home-brand-section {
+    padding: 80px 5%;
+    background: #FAF7F4;
+}
+
+/* SECTION HEADING */
+.home-brand-section .section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    margin-bottom: 50px;
+}
+
+.home-brand-section .section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #34302F;
+    margin: 0;
+}
+
+.home-brand-section .section-heading p {
+    color: #817775;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* DECORATIVE LINE */
+.home-brand-section .section-heading::after {
+    content: "";
+    width: 55px;
+    height: 3px;
+    background: #C98F91;
+    border-radius: 5px;
+    margin-top: 8px;
+}
+
+/* BRAND GRID */
+.home-brand-section .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* BRAND CARD */
+.home-brand-section .brand-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 25px 18px;
+    background: #FFFFFF;
+    border: 1px solid #EADBD2;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.home-brand-section .brand-card:hover {
+    transform: translateY(-5px);
+    border-color: #C98F91;
+    box-shadow: 0 10px 25px rgba(100, 70, 65, 0.09);
+}
+
+/* BRAND LOGO */
+.home-brand-section .brand-logo {
+    width: 100%;
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.home-brand-section .brand-logo img {
+    max-width: 85%;
+    max-height: 85px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.home-brand-section .brand-card:hover .brand-logo img {
+    transform: scale(1.06);
+}
+
+.home-brand-section .brand-logo h3 {
+    color: #B8757B;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* BRAND NAME */
+.home-brand-section .brand-card p {
+    color: #34302F;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 15px 0 0;
+    text-align: center;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 992px) {
+    .home-brand-section {
+        padding: 65px 4%;
+    }
+
+    .home-brand-section .brand-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .home-brand-section .section-heading h2 {
+        font-size: 30px;
+    }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+    .home-brand-section {
+        padding: 48px 5%;
+    }
+
+    .home-brand-section .section-heading {
+        margin-bottom: 32px;
+        gap: 10px;
+    }
+
+    .home-brand-section .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .home-brand-section .section-heading p {
+        font-size: 13px;
+    }
+
+    .home-brand-section .brand-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .home-brand-section .brand-card {
+        padding: 15px 10px;
+    }
+
+    .home-brand-section .brand-logo {
+        height: 80px;
+    }
+
+    .home-brand-section .brand-logo img {
+        max-height: 65px;
+    }
+
+    .home-brand-section .brand-logo h3 {
+        font-size: 17px;
+    }
+
+    .home-brand-section .brand-card p {
+        font-size: 13px;
+        margin-top: 10px;
+    }
+}
+/* BRAND CARD */
+
+.brand-card {
+    flex: 0 0 210px;
+    min-width: 210px;
+    display: block;
+    text-decoration: none;
+    color: #34302F;
+    text-align: center;
+    background: #FFFFFF;
+    border: 1px solid #F0E7E3;
+    border-radius: 12px;
+    padding: 18px;
+    transition: all 0.35s ease;
+}
+
+.brand-card:hover {
+    transform: translateY(-6px);
+    border-color: #C98F91;
+    box-shadow: 0 10px 25px rgba(52, 48, 47, 0.08);
+}
+
+/* BRAND LOGO */
+
+.brand-logo {
+    height: 115px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #FAF7F4;
+    border-radius: 9px;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.brand-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.brand-card:hover .brand-logo img {
+    transform: scale(1.08);
+}
+
+/* BRAND NAME */
+
+.brand-card > p {
+    margin: 16px 0 2px;
+    color: #34302F;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: color 0.3s ease;
+}
+
+.brand-card:hover > p {
+    color: #B8757B;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .brand-card {
+        flex-basis: 165px;
+        min-width: 165px;
+        padding: 12px;
+    }
+
+    .brand-logo {
+        height: 95px;
+    }
+
+}
