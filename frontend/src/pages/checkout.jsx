@@ -362,21 +362,49 @@ function Checkout() {
         }
 
         // CREATE PAYMENT ORDER IN BACKEND
-        const paymentResponse = await axios.post(
-            `${API_URL}/api/orders/create-payment`,
-            {
-                couponCode: couponCodeValue
-            },
-            getAuthConfig()
-        );
+        let paymentResponse;
+
+        try {
+            paymentResponse = await axios.post(
+                `${API_URL}/api/orders/create-payment`,
+                {
+                    couponCode: couponCodeValue
+                },
+                getAuthConfig()
+            );
+        } catch (error) {
+            // Log the actual backend response for debugging.
+            console.error('Razorpay Order Creation Failed:', {
+                status: error.response?.status,
+                response: error.response?.data,
+                message: error.message
+            });
+
+            const backendMessage =
+                error.response?.data?.message ||
+                error.response?.data?.error?.description ||
+                error.response?.data?.description;
+
+            throw new Error(
+                backendMessage ||
+                `Unable to create Razorpay order (HTTP ${error.response?.status || 'network error'}). Check the backend terminal for the Razorpay error.`
+            );
+        }
 
         const paymentData = paymentResponse.data;
 
-        console.log('Razorpay Order:', paymentData);
+        console.log('Razorpay Order Response:', paymentData);
 
-        if (!paymentData.success || !paymentData.razorpayOrderId) {
+        if (
+            !paymentData?.success ||
+            !paymentData?.razorpayOrderId ||
+            !paymentData?.key ||
+            !paymentData?.amount ||
+            !paymentData?.currency
+        ) {
             throw new Error(
-                paymentData.message || 'Unable to create payment order.'
+                paymentData?.message ||
+                'Backend returned incomplete Razorpay order details.'
             );
         }
 
@@ -550,9 +578,12 @@ function Checkout() {
         } catch (err) {
 
             console.error('Checkout Error:', err);
+            console.error('Backend Error Details:', err.response?.data);
+            console.error('HTTP Status:', err.response?.status);
 
             alert(
                 err.response?.data?.message ||
+                err.response?.data?.error?.description ||
                 err.message ||
                 'Unable to place order. Please try again.'
             );

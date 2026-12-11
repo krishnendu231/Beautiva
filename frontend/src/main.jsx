@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 
-import App from './App.jsx';
+import App from './app.jsx';
 import { CartProvider } from './context/cartcontext';
 import { WishlistProvider } from './context/wishlistcontext';
 import { AuthProvider } from './context/authcontext';

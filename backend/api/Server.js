@@ -3,7 +3,17 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 
 dotenv.config();
+console.log('Razorpay Key ID:', process.env.RAZORPAY_KEY_ID?.slice(0, 12));
 
+console.log(
+    'Razorpay Secret Loaded:',
+    Boolean(process.env.RAZORPAY_KEY_SECRET)
+);
+
+console.log(
+    'Razorpay Secret Length:',
+    process.env.RAZORPAY_KEY_SECRET?.trim().length
+);
 const connectDB = require('./config/db');
 
 const app = express();
@@ -59,6 +69,9 @@ app.use('/api/inventory', require('./routes/inventoryRoutes'));
 
 // ================= BANNER API =================
 app.use('/api/banners', require('./routes/bannerRoutes'));
+
+// ================= CHATBOT API =================
+app.use('/api/chatbot', require('./routes/chatbotRoutes'));
 
 // ================= PORT =================
 const PORT = process.env.PORT || 5000;

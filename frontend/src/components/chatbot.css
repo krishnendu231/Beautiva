@@ -1,0 +1,430 @@
+/* =====================================
+   CHATBOT FLOATING CONTAINER
+===================================== */
+
+.beautiva-chatbot-container {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+    font-family: inherit;
+}
+
+/* =====================================
+   PROFESSIONAL FLOATING BUTTON
+===================================== */
+
+.beautiva-chat-toggle {
+    width: 64px;
+    height: 64px;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #D9A5A5, #B8757B);
+    color: #FFFFFF;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(184, 117, 123, 0.35);
+
+    transition: all 0.3s ease;
+}
+
+.beautiva-chat-toggle:hover {
+    background: linear-gradient(145deg, #C98F91, #A9636B);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(184, 117, 123, 0.45);
+}
+
+.chat-toggle-active {
+    background: #34302F;
+    transform: rotate(90deg);
+}
+
+.chat-toggle-active:hover {
+    background: #34302F;
+}
+
+/* =====================================
+   CHAT WINDOW
+===================================== */
+
+.beautiva-chat-window {
+    position: absolute;
+    right: 0;
+    bottom: 82px;
+    width: 370px;
+    height: 520px;
+    max-height: calc(100vh - 120px);
+    background: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: chatbotOpen 0.25s ease;
+}
+
+@keyframes chatbotOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.beautiva-chat-header {
+    background: linear-gradient(120deg, #C98F91, #B8757B);
+    color: white;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.beautiva-chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.beautiva-chat-avatar {
+    width: 43px;
+    height: 43px;
+    background: #FFFFFF;
+    color: #B8757B;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.beautiva-chat-header h3 {
+    font-size: 15px;
+    margin: 0 0 5px;
+    font-weight: 600;
+}
+
+.beautiva-chat-header span {
+    font-size: 11px;
+    color: #fff5f5;
+}
+
+.beautiva-chat-close {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 29px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.beautiva-chat-close:hover {
+    transform: rotate(90deg);
+}
+
+/* =====================================
+   CHAT MESSAGES
+===================================== */
+
+.beautiva-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 13px;
+    background: #FAF7F4;
+}
+
+.beautiva-chat-messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.beautiva-chat-messages::-webkit-scrollbar-thumb {
+    background: #EADBD2;
+    border-radius: 10px;
+}
+
+.beautiva-message-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.user-message-row {
+    align-items: flex-end;
+}
+
+.bot-message-row {
+    align-items: flex-start;
+}
+
+.beautiva-message {
+    max-width: 85%;
+    padding: 11px 14px;
+    border-radius: 13px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.beautiva-message p {
+    margin: 0;
+}
+
+.bot-message {
+    background: white;
+    color: #34302F;
+    border: 1px solid #F0E6E2;
+    border-bottom-left-radius: 3px;
+}
+
+.user-message {
+    background: #C98F91;
+    color: white;
+    border-bottom-right-radius: 3px;
+}
+
+/* =====================================
+   PRODUCT RECOMMENDATIONS
+===================================== */
+
+.beautiva-chat-products {
+    width: 100%;
+    max-width: 290px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.beautiva-chat-product {
+    background: white;
+    border: 1px solid #EADBD2;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    gap: 12px;
+    transition: box-shadow 0.2s ease;
+}
+
+.beautiva-chat-product:hover {
+    box-shadow: 0 4px 14px rgba(80, 40, 40, 0.08);
+}
+
+.beautiva-chat-product-image {
+    width: 85px;
+    height: 100px;
+    flex-shrink: 0;
+    display: block;
+    background: #FAF7F4;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.beautiva-chat-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.chat-no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+}
+
+.beautiva-chat-product-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.beautiva-chat-product-info h4 {
+    font-size: 12px;
+    margin: 2px 0 5px;
+    color: #34302F;
+}
+
+.chat-product-brand {
+    font-size: 11px;
+    color: #817775;
+}
+
+.chat-product-prices {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 8px 0;
+}
+
+.chat-product-prices strong {
+    font-size: 13px;
+    color: #34302F;
+}
+
+.chat-product-prices del {
+    font-size: 10px;
+    color: #999;
+}
+
+.chat-product-prices span {
+    font-size: 10px;
+    color: #B8757B;
+    font-weight: 600;
+}
+
+.chat-view-product {
+    display: inline-block;
+    font-size: 11px;
+    color: #B8757B;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.chat-view-product:hover {
+    text-decoration: underline;
+}
+
+/* =====================================
+   TYPING ANIMATION
+===================================== */
+
+.typing-message {
+    display: flex;
+    gap: 5px;
+    padding: 14px;
+}
+
+.typing-message span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #C98F91;
+    animation: typing 1s infinite;
+}
+
+.typing-message span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-message span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-5px);
+    }
+
+}
+
+/* =====================================
+   INPUT AREA
+===================================== */
+
+.beautiva-chat-input {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    gap: 8px;
+    border-top: 1px solid #F0E6E2;
+    background: white;
+}
+
+.beautiva-chat-input input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #EADBD2;
+    border-radius: 25px;
+    padding: 12px 15px;
+    outline: none;
+    font-size: 12px;
+    color: #34302F;
+}
+
+.beautiva-chat-input input:focus {
+    border-color: #C98F91;
+}
+
+.beautiva-chat-input button {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #C98F91;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.beautiva-chat-input button:hover {
+    background: #B8757B;
+}
+
+.beautiva-chat-input button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.beautiva-chat-footer {
+    text-align: center;
+    padding: 7px;
+    font-size: 10px;
+    color: #817775;
+    background: white;
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 480px) {
+
+    .beautiva-chatbot-container {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .beautiva-chat-window {
+        position: fixed;
+        width: auto;
+        height: min(520px, calc(100dvh - 100px));
+        max-height: none;
+        left: 12px;
+        right: 12px;
+        bottom: 88px;
+    }
+
+    .beautiva-chat-toggle {
+        width: 56px;
+        height: 56px;
+    }
+
+}
