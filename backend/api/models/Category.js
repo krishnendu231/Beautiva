@@ -15,6 +15,7 @@ const categorySchema = new mongoose.Schema({
         trim: true
     },
 
+    // OLD SINGLE IMAGE (KEPT FOR BACKWARD COMPATIBILITY)
     image: {
         type: String,
         default: ''
@@ -24,6 +25,20 @@ const categorySchema = new mongoose.Schema({
         type: String,
         default: ''
     },
+
+    // NEW MULTIPLE CATEGORY IMAGES
+    images: [
+        {
+            url: {
+                type: String,
+                required: true
+            },
+            publicId: {
+                type: String,
+                default: ''
+            }
+        }
+    ],
 
     isActive: {
         type: Boolean,

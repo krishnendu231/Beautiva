@@ -3,6 +3,7 @@ const cloudinary = require('../config/cloudinary');
 
 // UPLOAD IMAGE TO CLOUDINARY
 const uploadToCloudinary = (fileBuffer) => {
+
     return new Promise((resolve, reject) => {
 
         const stream = cloudinary.uploader.upload_stream(
@@ -11,43 +12,91 @@ const uploadToCloudinary = (fileBuffer) => {
                 resource_type: 'image'
             },
             (error, result) => {
+
                 if (error) {
                     return reject(error);
                 }
 
                 resolve(result);
+
             }
         );
 
         stream.end(fileBuffer);
+
     });
+
 };
+
 
 // DELETE IMAGE FROM CLOUDINARY
 const deleteCloudinaryImage = async (publicId) => {
+
     if (!publicId) return;
 
     try {
+
         await cloudinary.uploader.destroy(publicId);
+
     } catch (error) {
+
         console.error('Cloudinary Delete Error:', error.message);
+
     }
+
 };
+
+
+// UPLOAD MULTIPLE IMAGES
+const uploadMultipleImages = async (files) => {
+
+    const uploadedImages = [];
+
+    try {
+
+        for (const file of files || []) {
+
+            const result = await uploadToCloudinary(file.buffer);
+
+            uploadedImages.push({
+                url: result.secure_url,
+                publicId: result.public_id
+            });
+
+        }
+
+        return uploadedImages;
+
+    } catch (error) {
+
+        // CLEAN UP IF ANY UPLOAD FAILS
+        for (const image of uploadedImages) {
+            await deleteCloudinaryImage(image.publicId);
+        }
+
+        throw error;
+
+    }
+
+};
+
 
 // CREATE CATEGORY
 exports.createCategory = async (req, res) => {
 
-    let uploadedImage = null;
+    let uploadedImages = [];
 
     try {
 
         const { category_name, description } = req.body;
 
         if (!category_name || !description) {
+
             return res.status(400).json({
                 success: false,
                 message: 'Category name and description are required'
             });
+
         }
 
         const existingCategory = await Category.findOne({
@@ -55,29 +104,26 @@ exports.createCategory = async (req, res) => {
         });
 
         if (existingCategory) {
+
             return res.status(400).json({
                 success: false,
                 message: 'Category already exists'
             });
+
         }
 
-        let image = '';
-        let imagePublicId = '';
-
-        if (req.file) {
-
-            uploadedImage = await uploadToCloudinary(req.file.buffer);
-
-            image = uploadedImage.secure_url;
-            imagePublicId = uploadedImage.public_id;
-        }
+        uploadedImages = await uploadMultipleImages(req.files);
 
         const category = await Category.create({
 
             category_name: category_name.trim(),
             description: description.trim(),
-            image,
-            imagePublicId,
+
+            images: uploadedImages,
+
+            // FIRST IMAGE ALSO USED AS LEGACY IMAGE
+            image: uploadedImages[0]?.url || '',
+            imagePublicId: uploadedImages[0]?.publicId || '',
 
             isActive: req.body.isActive === undefined
                 ? true
@@ -87,26 +133,34 @@ exports.createCategory = async (req, res) => {
         });
 
         res.status(201).json({
+
             success: true,
             message: 'Category created successfully',
             data: category
+
         });
 
     } catch (error) {
 
-        if (uploadedImage?.public_id) {
-            await deleteCloudinaryImage(uploadedImage.public_id);
+        for (const image of uploadedImages) {
+            await deleteCloudinaryImage(image.publicId);
         }
 
+        console.error('Create Category Error:', error);
+
         res.status(400).json({
+
             success: false,
             message: error.code === 11000
                 ? 'Category already exists'
                 : error.message
+
         });
 
     }
+
 };
+
 
 // GET ALL CATEGORIES
 exports.getCategories = async (req, res) => {
@@ -118,24 +172,30 @@ exports.getCategories = async (req, res) => {
         });
 
         res.status(200).json({
+
             success: true,
             data: categories
+
         });
 
     } catch (error) {
 
         res.status(500).json({
+
             success: false,
             message: error.message
+
         });
 
     }
+
 };
+
 
 // UPDATE CATEGORY
 exports.updateCategory = async (req, res) => {
 
-    let uploadedImage = null;
+    let uploadedImages = [];
 
     try {
 
@@ -144,10 +204,14 @@ exports.updateCategory = async (req, res) => {
         const category = await Category.findById(id);
 
         if (!category) {
+
             return res.status(404).json({
+
                 success: false,
                 message: 'Category not found'
+
             });
+
         }
 
         const { category_name, description, isActive } = req.body;
@@ -157,18 +221,25 @@ exports.updateCategory = async (req, res) => {
             const trimmedName = category_name.trim();
 
             const existingCategory = await Category.findOne({
+
                 category_name: trimmedName,
                 _id: { $ne: id }
+
             });
 
             if (existingCategory) {
+
                 return res.status(400).json({
+
                     success: false,
                     message: 'Category name already exists'
+
                 });
+
             }
 
             category.category_name = trimmedName;
+
         }
 
         if (description !== undefined) {
@@ -176,54 +247,78 @@ exports.updateCategory = async (req, res) => {
         }
 
         if (isActive !== undefined) {
+
             category.isActive =
                 isActive === true || isActive === 'true';
+
         }
 
-        // UPLOAD NEW IMAGE IF PROVIDED
-        if (req.file) {
+        // UPLOAD NEW IMAGES
+        uploadedImages = await uploadMultipleImages(req.files);
 
-            uploadedImage = await uploadToCloudinary(req.file.buffer);
+        // PRESERVE OLD IMAGES AND APPEND NEW ONES
+        if (uploadedImages.length > 0) {
 
-            const oldPublicId = category.imagePublicId;
+            const existingImages = category.images || [];
 
-            category.image = uploadedImage.secure_url;
-            category.imagePublicId = uploadedImage.public_id;
+            // MIGRATE OLD SINGLE IMAGE IF NECESSARY
+            if (
+                existingImages.length === 0 &&
+                category.image
+            ) {
 
-            await category.save();
+                existingImages.push({
 
-            // DELETE OLD IMAGE AFTER SUCCESSFUL SAVE
-            if (oldPublicId) {
-                await deleteCloudinaryImage(oldPublicId);
+                    url: category.image,
+                    publicId: category.imagePublicId || ''
+
+                });
+
             }
 
-        } else {
+            category.images = [
+                ...existingImages,
+                ...uploadedImages
+            ];
 
-            await category.save();
+            // KEEP FIRST IMAGE AS LEGACY IMAGE
+            category.image = category.images[0].url;
+            category.imagePublicId =
+                category.images[0].publicId || '';
 
         }
 
+        await category.save();
+
         res.status(200).json({
+
             success: true,
             message: 'Category updated successfully',
             data: category
+
         });
 
     } catch (error) {
 
-        if (uploadedImage?.public_id) {
-            await deleteCloudinaryImage(uploadedImage.public_id);
+        for (const image of uploadedImages) {
+            await deleteCloudinaryImage(image.publicId);
         }
 
+        console.error('Update Category Error:', error);
+
         res.status(400).json({
+
             success: false,
             message: error.code === 11000
                 ? 'Category name already exists'
                 : error.message
+
         });
 
     }
+
 };
+
 
 // DELETE CATEGORY
 exports.deleteCategory = async (req, res) => {
@@ -235,31 +330,56 @@ exports.deleteCategory = async (req, res) => {
         const category = await Category.findById(id);
 
         if (!category) {
+
             return res.status(404).json({
+
                 success: false,
                 message: 'Category not found'
+
             });
+
         }
 
-        const publicId = category.imagePublicId;
+        // COLLECT ALL CATEGORY IMAGE PUBLIC IDS
+        const publicIds = new Set();
+
+        if (category.imagePublicId) {
+            publicIds.add(category.imagePublicId);
+        }
+
+        (category.images || []).forEach(image => {
+
+            if (image.publicId) {
+                publicIds.add(image.publicId);
+            }
+
+        });
 
         await Category.findByIdAndDelete(id);
 
-        if (publicId) {
+        // DELETE ALL ASSOCIATED CLOUDINARY IMAGES
+        for (const publicId of publicIds) {
             await deleteCloudinaryImage(publicId);
         }
 
         res.status(200).json({
+
             success: true,
             message: 'Category deleted successfully'
+
         });
 
     } catch (error) {
 
+        console.error('Delete Category Error:', error);
+
         res.status(400).json({
+
             success: false,
             message: error.message
+
         });
 
     }
+
 };

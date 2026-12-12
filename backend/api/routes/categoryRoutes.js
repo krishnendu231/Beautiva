@@ -21,7 +21,7 @@ router.post(
     '/',
     authMiddleware,
     adminMiddleware,
-    upload.single('image'),
+    upload.array('images', 10),
     createCategory
 );
 
@@ -30,7 +30,7 @@ router.put(
     '/:id',
     authMiddleware,
     adminMiddleware,
-    upload.single('image'),
+    upload.array('images', 10),
     updateCategory
 );
 

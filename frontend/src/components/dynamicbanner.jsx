@@ -90,9 +90,9 @@ function DynamicBanner() {
         <section className="dynamic-banner-section">
 
         <div
-        className="dynamic-banner"
-        key={banner._id || currentIndex}
-    >
+            className="dynamic-banner"
+            key={banner._id || currentIndex}
+        >
 
                 {/* BANNER IMAGE */}
                 <img

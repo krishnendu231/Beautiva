@@ -36,8 +36,10 @@ function AdminCategories() {
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
 
-    const [imageFile, setImageFile] = useState(null);
-    const [imagePreview, setImagePreview] = useState('');
+    // MULTIPLE IMAGE STATES
+    const [imageFiles, setImageFiles] = useState([]);
+    const [imagePreviews, setImagePreviews] = useState([]);
+    const [existingImages, setExistingImages] = useState([]);
 
     const [formData, setFormData] = useState({
         category_name: '',
@@ -50,6 +52,7 @@ function AdminCategories() {
             Authorization: `Bearer ${token}`
         }
     };
+
 
     // FETCH CATEGORIES
     const fetchCategories = async () => {
@@ -76,11 +79,14 @@ function AdminCategories() {
             setLoading(false);
 
         }
+
     };
+
 
     useEffect(() => {
         fetchCategories();
     }, []);
+
 
     // HANDLE INPUT
     const handleChange = (e) => {
@@ -91,35 +97,97 @@ function AdminCategories() {
             ...formData,
             [name]: type === 'checkbox' ? checked : value
         });
+
     };
 
-    // HANDLE IMAGE
+
+    // HANDLE MULTIPLE IMAGE SELECTION
     const handleImageChange = (e) => {
 
-        const file = e.target.files[0];
+        const selectedFiles = Array.from(e.target.files || []);
 
-        if (!file) return;
-
-        if (!file.type.startsWith('image/')) {
-            setError('Please select a valid image.');
-            e.target.value = '';
-            return;
-        }
-
-        if (file.size > 5 * 1024 * 1024) {
-            setError('Image size must be less than 5 MB.');
-            e.target.value = '';
-            return;
-        }
+        if (!selectedFiles.length) return;
 
         setError('');
-        setImageFile(file);
 
-        setImagePreview(URL.createObjectURL(file));
+        const validFiles = [];
+
+        for (const file of selectedFiles) {
+
+            if (!file.type.startsWith('image/')) {
+
+                setError(`${file.name} is not a valid image.`);
+                continue;
+
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+
+                setError(`${file.name} exceeds the 5 MB limit.`);
+                continue;
+
+            }
+
+            validFiles.push(file);
+
+        }
+
+        const totalImages = imageFiles.length + validFiles.length;
+
+        if (totalImages > 10) {
+
+            setError('You can upload a maximum of 10 new images at once.');
+            e.target.value = '';
+            return;
+
+        }
+
+        const newPreviews = validFiles.map(file => ({
+            file,
+            preview: URL.createObjectURL(file)
+        }));
+
+        setImageFiles(previous => [
+            ...previous,
+            ...validFiles
+        ]);
+
+        setImagePreviews(previous => [
+            ...previous,
+            ...newPreviews
+        ]);
+
+        e.target.value = '';
+
     };
+
+
+    // REMOVE SELECTED IMAGE
+    const removeSelectedImage = (index) => {
+
+        const preview = imagePreviews[index];
+
+        if (preview?.preview) {
+            URL.revokeObjectURL(preview.preview);
+        }
+
+        setImageFiles(previous =>
+            previous.filter((_, i) => i !== index)
+        );
+
+        setImagePreviews(previous =>
+            previous.filter((_, i) => i !== index)
+        );
+
+    };
+
 
     // RESET FORM
     const resetForm = () => {
+
+        imagePreviews.forEach(item => {
+            URL.revokeObjectURL(item.preview);
+        });
 
         setFormData({
             category_name: '',
@@ -127,19 +195,25 @@ function AdminCategories() {
             isActive: true
         });
 
-        setImageFile(null);
-        setImagePreview('');
+        setImageFiles([]);
+        setImagePreviews([]);
+        setExistingImages([]);
+
         setEditingId(null);
         setShowForm(false);
         setError('');
+
     };
+
 
     // OPEN ADD FORM
     const handleAdd = () => {
 
         resetForm();
         setShowForm(true);
+
     };
+
 
     // OPEN EDIT FORM
     const handleEdit = (category) => {
@@ -152,11 +226,27 @@ function AdminCategories() {
             isActive: category.isActive !== false
         });
 
-        setImageFile(null);
-        setImagePreview(category.image || '');
+        setImageFiles([]);
+        setImagePreviews([]);
+
+        // SUPPORT OLD AND NEW IMAGE FORMAT
+        const savedImages = category.images?.length
+            ? category.images
+            : category.image
+                ? [{
+                    url: category.image,
+                    publicId: category.imagePublicId || ''
+                }]
+                : [];
+
+        setExistingImages(savedImages);
+
         setError('');
+        setSuccess('');
         setShowForm(true);
+
     };
+
 
     // SAVE CATEGORY
     const handleSubmit = async (e) => {
@@ -169,15 +259,29 @@ function AdminCategories() {
             setError('');
             setSuccess('');
 
+            // REQUIRE AT LEAST TWO IMAGES WHEN CREATING
+            if (!editingId && imageFiles.length < 2) {
+
+                setError(
+                    'Please select at least 2 images for the category.'
+                );
+
+                setSaving(false);
+                return;
+
+            }
+
             const data = new FormData();
 
             data.append('category_name', formData.category_name);
             data.append('description', formData.description);
             data.append('isActive', formData.isActive);
 
-            if (imageFile) {
-                data.append('image', imageFile);
-            }
+            // APPEND ALL SELECTED IMAGES
+            imageFiles.forEach(file => {
+                data.append('images', file);
+            });
+
 
             if (editingId) {
 
@@ -202,6 +306,7 @@ function AdminCategories() {
             }
 
             resetForm();
+
             await fetchCategories();
 
         } catch (err) {
@@ -218,7 +323,9 @@ function AdminCategories() {
             setSaving(false);
 
         }
+
     };
+
 
     // DELETE CATEGORY
     const handleDelete = async (id) => {
@@ -253,7 +360,9 @@ function AdminCategories() {
             );
 
         }
+
     };
+
 
     // TOGGLE CATEGORY STATUS
     const handleToggleStatus = async (category) => {
@@ -282,7 +391,9 @@ function AdminCategories() {
             );
 
         }
+
     };
+
 
     return (
 
@@ -343,6 +454,7 @@ function AdminCategories() {
 
             </aside>
 
+
             {/* MAIN CONTENT */}
             <main className="category-admin-main">
 
@@ -363,6 +475,7 @@ function AdminCategories() {
 
                 </header>
 
+
                 {/* MESSAGES */}
                 {error && (
                     <div className="category-message error">
@@ -376,6 +489,7 @@ function AdminCategories() {
                     </div>
                 )}
 
+
                 {/* CATEGORY FORM */}
                 {showForm && (
 
@@ -384,7 +498,9 @@ function AdminCategories() {
                         <div className="category-form-heading">
 
                             <h2>
-                                {editingId ? 'Edit Category' : 'Add New Category'}
+                                {editingId
+                                    ? 'Edit Category'
+                                    : 'Add New Category'}
                             </h2>
 
                             <button
@@ -396,10 +512,12 @@ function AdminCategories() {
 
                         </div>
 
+
                         <form onSubmit={handleSubmit}>
 
                             <div className="category-form-grid">
 
+                                {/* CATEGORY NAME */}
                                 <div className="category-form-group">
 
                                     <label>Category Name *</label>
@@ -415,6 +533,8 @@ function AdminCategories() {
 
                                 </div>
 
+
+                                {/* DESCRIPTION */}
                                 <div className="category-form-group">
 
                                     <label>Description *</label>
@@ -430,56 +550,126 @@ function AdminCategories() {
 
                                 </div>
 
+
+                                {/* EXISTING IMAGES */}
+                                {existingImages.length > 0 && (
+
+                                    <div className="category-form-group">
+
+                                        <label>
+                                            Previously Uploaded Images
+                                        </label>
+
+                                        <div className="category-multiple-preview">
+
+                                            {existingImages.map((image, index) => (
+
+                                                <div
+                                                    className="category-preview-item"
+                                                    key={image.publicId || image.url || index}
+                                                >
+
+                                                    <img
+                                                        src={image.url}
+                                                        alt={`Category ${index + 1}`}
+                                                    />
+
+                                                    <span>Saved</span>
+
+                                                </div>
+
+                                            ))}
+
+                                        </div>
+
+                                        <small>
+                                            Existing images are preserved.
+                                            You can upload additional images below.
+                                        </small>
+
+                                    </div>
+
+                                )}
+
+
+                                {/* MULTIPLE IMAGE UPLOAD */}
                                 <div className="category-form-group">
 
-                                    <label>Category Image</label>
+                                    <label>Category Images *</label>
 
                                     <label className="category-upload-box">
 
-                                        <ImagePlus size={28} />
+                                        <ImagePlus size={30} />
 
                                         <span>
-                                            Click to upload category image
+                                            Click to upload multiple images
                                         </span>
 
-                                        <small>JPG, PNG or WEBP · Maximum 5 MB</small>
+                                        <small>
+                                            JPG, PNG or WEBP · Maximum 5 MB each
+                                        </small>
+
+                                        <small>
+                                            Select up to 10 images at once
+                                        </small>
 
                                         <input
                                             type="file"
                                             accept="image/*"
+                                            multiple
                                             onChange={handleImageChange}
                                         />
 
                                     </label>
 
-                                    {imagePreview && (
 
-                                        <div className="category-image-preview">
+                                    {/* NEW IMAGE PREVIEWS */}
+                                    {imagePreviews.length > 0 && (
 
-                                            <img
-                                                src={imagePreview}
-                                                alt="Category preview"
-                                            />
+                                        <div className="category-multiple-preview">
 
-                                            <button
-                                                type="button"
-                                                onClick={() => {
-                                                    setImageFile(null);
-                                                    setImagePreview('');
-                                                }}
-                                            >
-                                                Remove Preview
-                                            </button>
+                                            {imagePreviews.map((item, index) => (
+
+                                                <div
+                                                    className="category-preview-item"
+                                                    key={item.preview}
+                                                >
+
+                                                    <img
+                                                        src={item.preview}
+                                                        alt={`Preview ${index + 1}`}
+                                                    />
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            removeSelectedImage(index)
+                                                        }
+                                                        title="Remove image"
+                                                    >
+                                                        <X size={16} />
+                                                    </button>
+
+                                                </div>
+
+                                            ))}
 
                                         </div>
 
                                     )}
 
+                                    <small>
+                                        {imageFiles.length} new image(s) selected
+                                    </small>
+
                                 </div>
 
+
+                                {/* ACTIVE STATUS */}
                                 <div className="category-form-group category-checkbox">
 
                                     <label>
+
                                         <input
                                             type="checkbox"
                                             name="isActive"
@@ -488,12 +678,15 @@ function AdminCategories() {
                                         />
 
                                         Active Category
+
                                     </label>
 
                                 </div>
 
                             </div>
 
+
+                            {/* FORM ACTIONS */}
                             <div className="category-form-actions">
 
                                 <button
@@ -510,7 +703,7 @@ function AdminCategories() {
                                     disabled={saving}
                                 >
                                     {saving
-                                        ? 'Saving...'
+                                        ? 'Uploading Images...'
                                         : editingId
                                             ? 'Update Category'
                                             : 'Create Category'}
@@ -524,6 +717,7 @@ function AdminCategories() {
 
                 )}
 
+
                 {/* CATEGORY LIST */}
                 <section className="category-list-card">
 
@@ -531,12 +725,14 @@ function AdminCategories() {
 
                         <div>
                             <h2>All Categories</h2>
+
                             <p>
                                 {categories.length} categories available
                             </p>
                         </div>
 
                     </div>
+
 
                     {loading ? (
 
@@ -559,14 +755,17 @@ function AdminCategories() {
                             <table className="category-admin-table">
 
                                 <thead>
+
                                     <tr>
-                                        <th>Image</th>
+                                        <th>Images</th>
                                         <th>Category</th>
                                         <th>Description</th>
                                         <th>Status</th>
                                         <th>Actions</th>
                                     </tr>
+
                                 </thead>
+
 
                                 <tbody>
 
@@ -578,22 +777,24 @@ function AdminCategories() {
 
                                                 <div className="category-table-image">
 
-                                                    {category.image ? (
+                                                    <img
+                                                        src={
+                                                            category.images?.[0]?.url ||
+                                                            category.image ||
+                                                            ''
+                                                        }
+                                                        alt={category.category_name}
+                                                    />
 
-                                                        <img
-                                                            src={category.image}
-                                                            alt={category.category_name}
-                                                        />
-
-                                                    ) : (
-
-                                                        <FolderOpen size={23} />
-
-                                                    )}
+                                                    <small>
+                                                        {category.images?.length ||
+                                                            (category.image ? 1 : 0)} images
+                                                    </small>
 
                                                 </div>
 
                                             </td>
+
 
                                             <td>
                                                 <strong>
@@ -601,20 +802,27 @@ function AdminCategories() {
                                                 </strong>
                                             </td>
 
+
                                             <td className="category-description-cell">
                                                 {category.description}
                                             </td>
+
 
                                             <td>
 
                                                 <button
                                                     className={`category-status ${category.isActive ? 'active' : 'inactive'}`}
-                                                    onClick={() => handleToggleStatus(category)}
+                                                    onClick={() =>
+                                                        handleToggleStatus(category)
+                                                    }
                                                 >
-                                                    {category.isActive ? 'Active' : 'Inactive'}
+                                                    {category.isActive
+                                                        ? 'Active'
+                                                        : 'Inactive'}
                                                 </button>
 
                                             </td>
+
 
                                             <td>
 
@@ -622,7 +830,9 @@ function AdminCategories() {
 
                                                     <button
                                                         className="category-edit-btn"
-                                                        onClick={() => handleEdit(category)}
+                                                        onClick={() =>
+                                                            handleEdit(category)
+                                                        }
                                                         title="Edit category"
                                                     >
                                                         <Pencil size={17} />
@@ -630,7 +840,9 @@ function AdminCategories() {
 
                                                     <button
                                                         className="category-delete-btn"
-                                                        onClick={() => handleDelete(category._id)}
+                                                        onClick={() =>
+                                                            handleDelete(category._id)
+                                                        }
                                                         title="Delete category"
                                                     >
                                                         <Trash2 size={17} />
@@ -659,6 +871,7 @@ function AdminCategories() {
         </div>
 
     );
+
 }
 
 export default AdminCategories;

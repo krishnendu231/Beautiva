@@ -494,3 +494,74 @@
     }
 
 }
+/* MULTIPLE CATEGORY IMAGE PREVIEW */
+
+.category-multiple-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.category-preview-item {
+    width: 115px;
+    height: 115px;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #eadbd2;
+    background: #faf7f4;
+}
+
+.category-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.category-preview-item button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 27px;
+    height: 27px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    color: #b8757b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.category-preview-item span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 5px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    text-align: center;
+    font-size: 11px;
+}
+
+.category-table-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.category-table-image img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.category-table-image small {
+    font-size: 11px;
+    color: #777;
+}
