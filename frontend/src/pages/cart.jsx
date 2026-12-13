@@ -7,7 +7,7 @@ import Footer from '../components/footer';
 import { useCart } from '../context/cartcontext';
 import { useAuth } from '../context/authcontext';
 
-import './Cart.css';
+import './cart.css';
 
 function Cart() {
     const { isAuthenticated } = useAuth();
