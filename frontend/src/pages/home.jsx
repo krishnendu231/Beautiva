@@ -12,7 +12,7 @@ import './home.css';
 import Navbar from '../components/navbar';
 import DynamicBanner from '../components/dynamicbanner';
 import CategoryCard from '../components/Categorycard';
-import ProductGrid from '../components/ProductGrid';
+import ProductGrid from '../components/productgrid';
 import BrandCard from '../components/brandcard';
 import Footer from '../components/footer';
 
