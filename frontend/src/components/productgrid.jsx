@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 
 import ProductCard from './productcard';
-import './ProductGrid.css';
+import './productgrid.css';
 
 function ProductGrid() {
 
