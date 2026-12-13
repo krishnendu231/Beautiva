@@ -9,7 +9,7 @@ import { useWishlist } from '../context/wishlistcontext';
 import { useCart } from '../context/cartcontext';
 import { useAuth } from '../context/authcontext';
 
-import './Wishlist.css';
+import './wishlist.css';
 
 function Wishlist() {
 
