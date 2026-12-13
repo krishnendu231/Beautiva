@@ -7,7 +7,7 @@ import Footer from '../components/footer';
 
 import { useAuth } from '../context/authcontext';
 
-import './MyOrders.css';
+import './myorders.css';
 
 function MyOrders() {
 
