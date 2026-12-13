@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ImageOff } from 'lucide-react';
-import './CategoryCard.css';
+import './Categorycard.css';
 
 function CategoryCard({ name, image, images = [], link }) {
 

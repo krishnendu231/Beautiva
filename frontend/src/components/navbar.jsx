@@ -17,7 +17,7 @@ import { useAuth } from '../context/authcontext';
 import { useCart } from '../context/cartcontext';
 import { useWishlist } from '../context/wishlistcontext';
 
-import './Navbar.css';
+import './navbar.css';
 
 function Navbar() {
 

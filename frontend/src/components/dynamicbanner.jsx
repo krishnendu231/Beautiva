@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import Hero from './hero';
-import './DynamicBanner.css';
+import './dynamicbanner.css';
 
 const API_URL = 'http://localhost:5000/api/banners/active';
 

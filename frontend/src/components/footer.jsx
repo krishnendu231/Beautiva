@@ -9,7 +9,7 @@ import {
     Youtube
 } from 'lucide-react';
 
-import './Footer.css';
+import './footer.css';
 
 function Footer() {
 
