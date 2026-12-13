@@ -8,7 +8,7 @@ import { WishlistProvider } from './context/wishlistcontext';
 import { AuthProvider } from './context/authcontext';
 
 import './index.css';
-import './App.css';
+import './app.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>
