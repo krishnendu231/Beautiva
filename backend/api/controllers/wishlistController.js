@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const Wishlist = require('../models/wishlist');
 const User = require('../models/user');
-const Product = require('../models/Product');
+const Product = require('../models/product');
 
 // 1. ADD PRODUCT TO WISHLIST
 const addToWishlist = async (req, res) => {

@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const Review = require('../models/review');
-const Product = require('../models/Product');
+const Product = require('../models/product');
 
 
 // ========================================
