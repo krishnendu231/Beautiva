@@ -8,7 +8,7 @@ import Footer from '../components/footer';
 import { useCart } from '../context/cartcontext';
 import { useAuth } from '../context/authcontext';
 
-import './ProductDetails.css';
+import './productdetails.css';
 
 const API_URL = 'http://localhost:5000/api';
 
