@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import API from '../api/axios';
 
 import {
     LayoutDashboard,
@@ -20,9 +20,8 @@ import { useAuth } from '../context/authcontext';
 import './adminreviews.css';
 import AdminLogo from '../components/adminlogo';
 
-const API_URL = 'http://localhost:5000/api';
-
 function AdminReviews() {
+
     const { user } = useAuth();
 
     const [reviews, setReviews] = useState([]);
@@ -32,47 +31,48 @@ function AdminReviews() {
     const [selectedReview, setSelectedReview] = useState(null);
     const [error, setError] = useState('');
 
-    const token = localStorage.getItem('token');
-
-    const authConfig = {
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
-    };
-
+    // FETCH ALL REVIEWS
     const fetchReviews = async () => {
+
         try {
+
             setLoading(true);
             setError('');
 
-            const response = await axios.get(
-                `${API_URL}/reviews/admin/all`,
-                authConfig
-            );
+            const response = await API.get('/reviews/admin/all');
 
             setReviews(response.data.reviews || []);
 
         } catch (err) {
+
             console.error('Fetch Reviews Error:', err);
 
             setError(
                 err.response?.data?.message ||
                 'Unable to load customer reviews.'
             );
+
         } finally {
+
             setLoading(false);
+
         }
+
     };
 
     useEffect(() => {
+
         if (user?.role === 'admin') {
             fetchReviews();
         } else {
             setLoading(false);
         }
+
     }, [user]);
 
+    // DELETE REVIEW
     const handleDelete = async (reviewId) => {
+
         const confirmed = window.confirm(
             'Are you sure you want to delete this review?'
         );
@@ -80,10 +80,8 @@ function AdminReviews() {
         if (!confirmed) return;
 
         try {
-            await axios.delete(
-                `${API_URL}/reviews/admin/${reviewId}`,
-                authConfig
-            );
+
+            await API.delete(`/reviews/admin/${reviewId}`);
 
             setReviews(prev =>
                 prev.filter(review => review._id !== reviewId)
@@ -96,14 +94,19 @@ function AdminReviews() {
             alert('Review deleted successfully.');
 
         } catch (err) {
+
             alert(
                 err.response?.data?.message ||
                 'Unable to delete review.'
             );
+
         }
+
     };
 
+    // SEARCH AND FILTER
     const filteredReviews = reviews.filter(review => {
+
         const customerName =
             `${review.user?.first_name || ''} ${review.user?.last_name || ''}`;
 
@@ -113,13 +116,14 @@ function AdminReviews() {
             customerName.toLowerCase().includes(search.toLowerCase()) ||
             (review.user?.email || '').toLowerCase().includes(search.toLowerCase()) ||
             productName.toLowerCase().includes(search.toLowerCase()) ||
-            review.title.toLowerCase().includes(search.toLowerCase());
+            (review.title || '').toLowerCase().includes(search.toLowerCase());
 
         const ratingMatch =
             ratingFilter === 'All' ||
             review.rating === Number(ratingFilter);
 
         return searchMatch && ratingMatch;
+
     });
 
     const averageRating = reviews.length
@@ -132,6 +136,7 @@ function AdminReviews() {
     }));
 
     if (user?.role !== 'admin') {
+
         return (
             <div className="admin-review-denied">
                 <h2>Access Denied</h2>
@@ -139,9 +144,11 @@ function AdminReviews() {
                 <Link to="/">Go Home</Link>
             </div>
         );
+
     }
 
     return (
+
         <div className="admin-reviews-layout">
 
             {/* SIDEBAR */}
@@ -153,6 +160,7 @@ function AdminReviews() {
                 </div>
 
                 <nav>
+
                     <Link to="/admin/dashboard">
                         <LayoutDashboard size={18} />
                         Dashboard
@@ -182,6 +190,7 @@ function AdminReviews() {
                         <Star size={18} />
                         Reviews
                     </Link>
+
                 </nav>
 
                 <Link to="/" className="admin-reviews-back">
@@ -190,11 +199,11 @@ function AdminReviews() {
 
             </aside>
 
-
             {/* MAIN CONTENT */}
             <main className="admin-reviews-main">
 
                 <div className="admin-reviews-header">
+
                     <div>
                         <h1>Reviews Management</h1>
                         <p>Monitor customer feedback and product ratings.</p>
@@ -208,54 +217,66 @@ function AdminReviews() {
                         <RefreshCw size={17} />
                         Refresh
                     </button>
-                </div>
 
+                </div>
 
                 {/* STATISTICS */}
                 <div className="admin-review-stats">
 
                     <div className="admin-review-stat-card">
+
                         <div className="review-stat-icon">
                             <MessageSquare />
                         </div>
+
                         <div>
                             <p>Total Reviews</p>
                             <h2>{reviews.length}</h2>
                         </div>
+
                     </div>
 
                     <div className="admin-review-stat-card">
+
                         <div className="review-stat-icon">
                             <Star />
                         </div>
+
                         <div>
                             <p>Average Rating</p>
                             <h2>{averageRating.toFixed(1)} / 5</h2>
                         </div>
+
                     </div>
 
                     <div className="admin-review-stat-card">
+
                         <div className="review-stat-icon">
                             <Star />
                         </div>
+
                         <div>
                             <p>5-Star Reviews</p>
                             <h2>{ratingCounts[0].count}</h2>
                         </div>
+
                     </div>
 
                 </div>
 
-
                 {/* RATING BREAKDOWN */}
                 <div className="admin-rating-breakdown">
+
                     <h3>Rating Breakdown</h3>
 
                     {ratingCounts.map(item => (
+
                         <div className="rating-breakdown-row" key={item.rating}>
+
                             <span>{item.rating} Stars</span>
 
                             <div className="rating-progress">
+
                                 <div
                                     style={{
                                         width: `${reviews.length
@@ -263,18 +284,22 @@ function AdminReviews() {
                                             : 0}%`
                                     }}
                                 />
+
                             </div>
 
                             <span>{item.count}</span>
-                        </div>
-                    ))}
-                </div>
 
+                        </div>
+
+                    ))}
+
+                </div>
 
                 {/* SEARCH AND FILTER */}
                 <div className="admin-review-filters">
 
                     <div className="admin-review-search">
+
                         <Search size={18} />
 
                         <input
@@ -283,6 +308,7 @@ function AdminReviews() {
                             value={search}
                             onChange={e => setSearch(e.target.value)}
                         />
+
                     </div>
 
                     <select
@@ -299,29 +325,39 @@ function AdminReviews() {
 
                 </div>
 
-
                 {/* REVIEWS TABLE */}
                 <div className="admin-reviews-table-container">
 
                     <div className="admin-reviews-table-heading">
+
                         <h3>Customer Reviews</h3>
                         <span>{filteredReviews.length} results</span>
+
                     </div>
 
                     {loading ? (
-                        <p className="admin-reviews-message">Loading reviews...</p>
+
+                        <p className="admin-reviews-message">
+                            Loading reviews...
+                        </p>
+
                     ) : error ? (
+
                         <div className="admin-reviews-message">
                             <p>{error}</p>
                             <button onClick={fetchReviews}>Try Again</button>
                         </div>
+
                     ) : filteredReviews.length === 0 ? (
+
                         <p className="admin-reviews-message">
                             No customer reviews found.
                         </p>
+
                     ) : (
 
                         <div className="admin-reviews-table-scroll">
+
                             <table className="admin-reviews-table">
 
                                 <thead>
@@ -336,6 +372,7 @@ function AdminReviews() {
                                 </thead>
 
                                 <tbody>
+
                                     {filteredReviews.map(review => (
 
                                         <tr key={review._id}>
@@ -344,13 +381,16 @@ function AdminReviews() {
                                                 <strong>
                                                     {review.user?.first_name} {review.user?.last_name}
                                                 </strong>
+
                                                 <small>
                                                     {review.user?.email}
                                                 </small>
                                             </td>
 
                                             <td>
+
                                                 <div className="admin-review-product">
+
                                                     {review.product?.image && (
                                                         <img
                                                             src={review.product.image}
@@ -361,25 +401,32 @@ function AdminReviews() {
                                                     <span>
                                                         {review.product?.product_name || 'Product unavailable'}
                                                     </span>
+
                                                 </div>
+
                                             </td>
 
                                             <td>
+
                                                 <div className="admin-review-stars">
                                                     <Star size={15} fill="#f5a623" />
                                                     {review.rating}/5
                                                 </div>
+
                                             </td>
 
                                             <td>
+
                                                 <div className="admin-review-title">
                                                     {review.title}
                                                 </div>
+
                                                 <small>
-                                                    {review.comment.length > 55
+                                                    {(review.comment || '').length > 55
                                                         ? `${review.comment.substring(0, 55)}...`
                                                         : review.comment}
                                                 </small>
+
                                             </td>
 
                                             <td>
@@ -387,6 +434,7 @@ function AdminReviews() {
                                             </td>
 
                                             <td>
+
                                                 <div className="admin-review-actions">
 
                                                     <button
@@ -405,28 +453,33 @@ function AdminReviews() {
                                                     </button>
 
                                                 </div>
+
                                             </td>
 
                                         </tr>
 
                                     ))}
+
                                 </tbody>
 
                             </table>
+
                         </div>
+
                     )}
 
                 </div>
 
             </main>
 
-
             {/* REVIEW DETAILS MODAL */}
             {selectedReview && (
+
                 <div
                     className="admin-review-modal-overlay"
                     onClick={() => setSelectedReview(null)}
                 >
+
                     <div
                         className="admin-review-modal"
                         onClick={e => e.stopPropagation()}
@@ -491,11 +544,15 @@ function AdminReviews() {
                         </button>
 
                     </div>
+
                 </div>
+
             )}
 
         </div>
+
     );
+
 }
 
 export default AdminReviews;

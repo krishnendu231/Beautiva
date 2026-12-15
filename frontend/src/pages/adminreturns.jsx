@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
+
 import {
     RotateCcw,
     Search,
@@ -14,9 +15,8 @@ import {
 import AdminLogo from '../components/adminlogo';
 import './adminreturns.css';
 
-const API_URL = 'http://localhost:5000';
-
 function AdminReturns() {
+
     const [returns, setReturns] = useState([]);
     const [loading, setLoading] = useState(true);
     const [updatingId, setUpdatingId] = useState(null);
@@ -27,39 +27,33 @@ function AdminReturns() {
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
 
-    const getAuthConfig = () => {
-        const token = localStorage.getItem('token');
-
-        return {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        };
-    };
-
     // FETCH ALL RETURN REQUESTS
     const fetchReturns = async () => {
+
         try {
+
             setLoading(true);
             setError('');
 
-            const response = await axios.get(
-                `${API_URL}/api/orders/admin/returns`,
-                getAuthConfig()
-            );
+            const response = await API.get('/orders/admin/returns');
 
             setReturns(response.data.returnRequests || []);
 
         } catch (err) {
+
             console.error('Fetch Admin Returns Error:', err);
 
             setError(
                 err.response?.data?.message ||
                 'Unable to load return requests.'
             );
+
         } finally {
+
             setLoading(false);
+
         }
+
     };
 
     useEffect(() => {
@@ -68,19 +62,20 @@ function AdminReturns() {
 
     // UPDATE RETURN OR REFUND STATUS
     const updateReturn = async (request, updateData, confirmationMessage) => {
+
         const confirmed = window.confirm(confirmationMessage);
 
         if (!confirmed) return;
 
         try {
+
             setUpdatingId(request._id);
             setError('');
             setSuccess('');
 
-            await axios.put(
-                `${API_URL}/api/orders/admin/${request.orderId}/returns/${request._id}`,
-                updateData,
-                getAuthConfig()
+            await API.put(
+                `/orders/admin/${request.orderId}/returns/${request._id}`,
+                updateData
             );
 
             setSuccess('Return request updated successfully.');
@@ -88,19 +83,25 @@ function AdminReturns() {
             await fetchReturns();
 
         } catch (err) {
+
             console.error('Update Return Error:', err);
 
             setError(
                 err.response?.data?.message ||
                 'Unable to update this return request.'
             );
+
         } finally {
+
             setUpdatingId(null);
+
         }
+
     };
 
     // SEARCH AND FILTER
     const filteredReturns = returns.filter(request => {
+
         const customerName = request.customer
             ? `${request.customer.first_name || ''} ${request.customer.last_name || ''}`
             : '';
@@ -118,10 +119,13 @@ function AdminReturns() {
             request.returnStatus === statusFilter;
 
         return matchesSearch && matchesStatus;
+
     });
 
     const getStatusIcon = (status) => {
+
         switch (status) {
+
             case 'Approved':
             case 'Product Returned':
             case 'Processed':
@@ -132,26 +136,33 @@ function AdminReturns() {
 
             default:
                 return <Clock size={15} />;
+
         }
+
     };
 
     if (loading) {
+
         return (
             <div className="admin-returns-loading">
                 <RefreshCw size={25} className="returns-spin" />
                 <p>Loading return requests...</p>
             </div>
         );
+
     }
 
     return (
+
         <div className="admin-returns-page">
 
             {/* HEADER */}
 
             <div className="admin-returns-header">
+
                 <div>
                     <AdminLogo />
+
                     <span className="admin-returns-subtitle">
                         BEAUTIVA ADMIN PANEL
                     </span>
@@ -170,6 +181,7 @@ function AdminReturns() {
                     <RefreshCw size={17} />
                     Refresh
                 </button>
+
             </div>
 
             {/* ALERTS */}
@@ -193,6 +205,7 @@ function AdminReturns() {
             <div className="admin-returns-stats">
 
                 <div className="admin-return-stat">
+
                     <div className="admin-return-stat-icon">
                         <RotateCcw size={22} />
                     </div>
@@ -201,9 +214,11 @@ function AdminReturns() {
                         <p>Total Requests</p>
                         <h2>{returns.length}</h2>
                     </div>
+
                 </div>
 
                 <div className="admin-return-stat">
+
                     <div className="admin-return-stat-icon pending">
                         <Clock size={22} />
                     </div>
@@ -216,9 +231,11 @@ function AdminReturns() {
                             ).length}
                         </h2>
                     </div>
+
                 </div>
 
                 <div className="admin-return-stat">
+
                     <div className="admin-return-stat-icon approved">
                         <CheckCircle size={22} />
                     </div>
@@ -231,9 +248,11 @@ function AdminReturns() {
                             ).length}
                         </h2>
                     </div>
+
                 </div>
 
                 <div className="admin-return-stat">
+
                     <div className="admin-return-stat-icon refunded">
                         <RefreshCw size={22} />
                     </div>
@@ -246,6 +265,7 @@ function AdminReturns() {
                             ).length}
                         </h2>
                     </div>
+
                 </div>
 
             </div>
@@ -255,6 +275,7 @@ function AdminReturns() {
             <div className="admin-returns-toolbar">
 
                 <div className="admin-returns-search">
+
                     <Search size={19} />
 
                     <input
@@ -263,6 +284,7 @@ function AdminReturns() {
                         value={search}
                         onChange={e => setSearch(e.target.value)}
                     />
+
                 </div>
 
                 <select
@@ -300,12 +322,14 @@ function AdminReturns() {
                     <tbody>
 
                         {filteredReturns.length === 0 ? (
+
                             <tr>
                                 <td colSpan="8" className="admin-returns-empty">
                                     <Package size={35} />
                                     <p>No return requests found.</p>
                                 </td>
                             </tr>
+
                         ) : (
 
                             filteredReturns.map(request => {
@@ -317,6 +341,7 @@ function AdminReturns() {
                                 const isUpdating = updatingId === request._id;
 
                                 return (
+
                                     <tr key={request._id}>
 
                                         <td>
@@ -354,6 +379,7 @@ function AdminReturns() {
                                         </td>
 
                                         <td>
+
                                             <div className="admin-return-actions">
 
                                                 {request.returnStatus === 'Requested' && (
@@ -432,10 +458,13 @@ function AdminReturns() {
                                                 )}
 
                                             </div>
+
                                         </td>
 
                                     </tr>
+
                                 );
+
                             })
 
                         )}
@@ -447,6 +476,7 @@ function AdminReturns() {
             </div>
 
             <div className="admin-returns-note">
+
                 <AlertCircle size={18} />
 
                 <p>
@@ -454,10 +484,13 @@ function AdminReturns() {
                     after the refund has actually been handled. This project
                     currently tracks refund status; it does not transfer money.
                 </p>
+
             </div>
 
         </div>
+
     );
+
 }
 
 export default AdminReturns;

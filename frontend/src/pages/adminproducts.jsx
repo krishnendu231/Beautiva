@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 import { Link } from 'react-router-dom';
 
 import {
@@ -19,8 +19,6 @@ import { useAuth } from '../context/authcontext';
 
 import './adminproducts.css';
 import AdminLogo from '../components/adminlogo';
-
-const API_URL = 'http://localhost:5000/api';
 
 function AdminProducts() {
 
@@ -54,12 +52,6 @@ function AdminProducts() {
 
     const [formData, setFormData] = useState(initialForm);
 
-    const authConfig = {
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
-    };
-
     // CLEAN UP TEMPORARY IMAGE PREVIEW
     useEffect(() => {
 
@@ -74,7 +66,7 @@ function AdminProducts() {
 
         try {
 
-            const response = await axios.get(`${API_URL}/products`);
+            const response = await API.get('/products');
 
             const data = response.data;
 
@@ -102,7 +94,7 @@ function AdminProducts() {
 
         try {
 
-            const response = await axios.get(`${API_URL}/categories`);
+            const response = await API.get('/categories');
 
             const data = response.data;
 
@@ -125,6 +117,8 @@ function AdminProducts() {
         if (token) {
             fetchProducts();
             fetchCategories();
+        } else {
+            setLoading(false);
         }
 
     }, [token]);
@@ -248,20 +242,18 @@ function AdminProducts() {
 
             if (editingId) {
 
-                await axios.put(
-                    `${API_URL}/products/${editingId}`,
-                    productData,
-                    authConfig
+                await API.put(
+                    `/products/${editingId}`,
+                    productData
                 );
 
                 setSuccess('Product updated successfully!');
 
             } else {
 
-                await axios.post(
-                    `${API_URL}/products/add`,
-                    productData,
-                    authConfig
+                await API.post(
+                    '/products/add',
+                    productData
                 );
 
                 setSuccess('Product added successfully!');
@@ -306,10 +298,7 @@ function AdminProducts() {
 
         try {
 
-            await axios.delete(
-                `${API_URL}/products/${productId}`,
-                authConfig
-            );
+            await API.delete(`/products/${productId}`);
 
             setSuccess('Product deleted successfully!');
 

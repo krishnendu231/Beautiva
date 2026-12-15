@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+
+import API from '../api/axios';
+
 import Navbar from '../components/navbar';
 import Footer from '../components/footer';
+
 import './profile.css';
 
 function Profile() {
+
     const userId = localStorage.getItem('userId');
 
     const [profile, setProfile] = useState({
@@ -18,18 +22,22 @@ function Profile() {
     const [message, setMessage] = useState('');
     const [error, setError] = useState('');
 
+
     // FETCH USER PROFILE
     useEffect(() => {
+
         const fetchProfile = async () => {
+
             if (!userId) {
-                setError('Please set your User ID first.');
+                setError('Please login first.');
                 setLoading(false);
                 return;
             }
 
             try {
-                const response = await axios.get(
-                    `http://localhost:5000/api/users/${userId}`
+
+                const response = await API.get(
+                    `/users/${userId}`
                 );
 
                 const user = response.data.user || response.data;
@@ -42,48 +50,73 @@ function Profile() {
                 });
 
             } catch (err) {
-                setError('Unable to load your profile.');
+
+                console.error('Profile loading error:', err);
+
+                setError(
+                    err.response?.data?.message ||
+                    'Unable to load your profile.'
+                );
+
             } finally {
+
                 setLoading(false);
+
             }
+
         };
 
         fetchProfile();
+
     }, [userId]);
+
 
     // HANDLE INPUT
     const handleChange = (e) => {
+
         setProfile({
             ...profile,
             [e.target.name]: e.target.value
         });
+
     };
+
 
     // UPDATE PROFILE
     const handleSubmit = async (e) => {
+
         e.preventDefault();
 
         setMessage('');
         setError('');
 
         try {
-            await axios.put(
-                `http://localhost:5000/api/users/${userId}`,
+
+            await API.put(
+                `/users/${userId}`,
                 profile
             );
 
             setMessage('Profile updated successfully!');
 
         } catch (err) {
+
+            console.error('Profile update error:', err);
+
             setError(
-                err.response?.data?.message || 'Unable to update profile.'
+                err.response?.data?.message ||
+                'Unable to update profile.'
             );
+
         }
+
     };
+
 
     if (loading) {
         return <p className="profile-message">Loading profile...</p>;
     }
+
 
     return (
         <>
@@ -165,6 +198,7 @@ function Profile() {
             <Footer />
         </>
     );
+
 }
 
 export default Profile;

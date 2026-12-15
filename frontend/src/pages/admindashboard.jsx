@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 import { Link, useLocation } from 'react-router-dom';
 import AdminLogo from '../components/adminlogo';
 
@@ -37,19 +37,13 @@ function AdminDashboard() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-    const API_URL = 'http://localhost:5000/api/dashboard/overview';
-
     // FETCH DASHBOARD DATA
     const fetchDashboard = async () => {
         try {
             setLoading(true);
             setError('');
 
-            const response = await axios.get(API_URL, {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            });
+            const response = await API.get('/dashboard/overview');
 
             setDashboard(response.data);
 
@@ -329,7 +323,6 @@ function AdminDashboard() {
 
                             <div className="admin-quick-actions">
 
-                                {/* PRODUCTS */}
                                 <Link
                                     to="/admin/products"
                                     className="quick-action-card"
@@ -341,7 +334,6 @@ function AdminDashboard() {
                                     </div>
                                 </Link>
 
-                                {/* INVENTORY */}
                                 <Link
                                     to="/admin/inventory"
                                     className="quick-action-card"
@@ -353,7 +345,6 @@ function AdminDashboard() {
                                     </div>
                                 </Link>
 
-                                {/* BRANDS */}
                                 <Link
                                     to="/admin/brands"
                                     className="quick-action-card"
@@ -365,7 +356,6 @@ function AdminDashboard() {
                                     </div>
                                 </Link>
 
-                                {/* CATEGORIES */}
                                 <Link
                                     to="/admin/categories"
                                     className="quick-action-card"
@@ -377,7 +367,6 @@ function AdminDashboard() {
                                     </div>
                                 </Link>
 
-                                {/* ORDERS */}
                                 <Link
                                     to="/admin/orders"
                                     className="quick-action-card"
@@ -389,7 +378,6 @@ function AdminDashboard() {
                                     </div>
                                 </Link>
 
-                                {/* CUSTOMERS */}
                                 <Link
                                     to="/admin/customers"
                                     className="quick-action-card"
@@ -401,7 +389,6 @@ function AdminDashboard() {
                                     </div>
                                 </Link>
 
-                                {/* COUPONS */}
                                 <Link
                                     to="/admin/coupons"
                                     className="quick-action-card"
@@ -413,7 +400,6 @@ function AdminDashboard() {
                                     </div>
                                 </Link>
 
-                                {/* REVIEWS */}
                                 <Link
                                     to="/admin/reviews"
                                     className="quick-action-card"
@@ -425,7 +411,6 @@ function AdminDashboard() {
                                     </div>
                                 </Link>
 
-                                {/* RETURNS */}
                                 <Link
                                     to="/admin/returns"
                                     className="quick-action-card"
@@ -437,7 +422,6 @@ function AdminDashboard() {
                                     </div>
                                 </Link>
 
-                                {/* BANNERS */}
                                 <Link
                                     to="/admin/banners"
                                     className="quick-action-card"

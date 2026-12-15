@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import API from '../api/axios';
 
 import ProductCard from './productcard';
 import './productgrid.css';
@@ -18,9 +18,7 @@ function ProductGrid() {
 
             try {
 
-                const response = await axios.get(
-                    'http://localhost:5000/api/products'
-                );
+                const response = await API.get('/products');
 
                 const data = response.data;
 
@@ -42,7 +40,7 @@ function ProductGrid() {
 
             } catch (err) {
 
-                console.error('Trending products error:', err);
+                console.error('Trending products error:', err.response?.data || err.message);
 
                 setError('Unable to load trending products.');
 
@@ -90,9 +88,9 @@ function ProductGrid() {
 
                 <div className="product-grid">
 
-                   {products.slice(0, 4).map((product) => (
-                <ProductCard key={product._id} product={product} />
-                ))}
+                    {products.slice(0, 4).map((product) => (
+                        <ProductCard key={product._id} product={product} />
+                    ))}
 
                 </div>
 

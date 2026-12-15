@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import Hero from './hero';
 import './dynamicbanner.css';
 
-const API_URL = 'http://localhost:5000/api/banners/active';
+const API_URL = '/banners/active';
 
 function DynamicBanner() {
 
@@ -17,7 +17,7 @@ function DynamicBanner() {
     // FETCH ACTIVE BANNERS
     const fetchBanners = async () => {
         try {
-            const response = await axios.get(API_URL);
+            const response = await API.get(API_URL);
 
             const bannerData =
                 response.data.banners ||
@@ -27,7 +27,7 @@ function DynamicBanner() {
             setBanners(Array.isArray(bannerData) ? bannerData : []);
 
         } catch (error) {
-            console.error('Banner fetching error:', error);
+            console.error('Banner fetching error:', error.response?.data || error.message);
             setBanners([]);
         } finally {
             setLoading(false);
@@ -89,10 +89,10 @@ function DynamicBanner() {
     return (
         <section className="dynamic-banner-section">
 
-        <div
-            className="dynamic-banner"
-            key={banner._id || currentIndex}
-        >
+            <div
+                className="dynamic-banner"
+                key={banner._id || currentIndex}
+            >
 
                 {/* BANNER IMAGE */}
                 <img

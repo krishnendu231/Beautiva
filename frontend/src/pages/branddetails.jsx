@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import axios from 'axios';
+import API from '../api/axios';
 
 import Navbar from '../components/navbar';
 import Footer from '../components/footer';
@@ -8,8 +8,8 @@ import ProductCard from '../components/productcard';
 
 import './branddetails.css';
 
-const BRAND_API = 'http://localhost:5000/api/brands';
-const PRODUCT_API = 'http://localhost:5000/api/products';
+const BRAND_API = '/brands';
+const PRODUCT_API = '/products';
 
 function BrandDetails() {
     const { id } = useParams();
@@ -29,8 +29,8 @@ function BrandDetails() {
             setError('');
 
             const [brandResponse, productResponse] = await Promise.all([
-                axios.get(BRAND_API),
-                axios.get(PRODUCT_API)
+                API.get(BRAND_API),
+                API.get(PRODUCT_API)
             ]);
 
             const allBrands = brandResponse.data.brands || [];
@@ -63,8 +63,13 @@ function BrandDetails() {
             setProducts(brandProducts);
 
         } catch (err) {
-            console.error('Error loading brand details:', err);
+            console.error(
+                'Error loading brand details:',
+                err.response?.data || err.message
+            );
+
             setError('Unable to load brand details. Please try again.');
+
         } finally {
             setLoading(false);
         }

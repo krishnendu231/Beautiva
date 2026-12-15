@@ -1,9 +1,7 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 
 const AuthContext = createContext();
-
-const API_URL = 'http://localhost:5000/api/users';
 
 export const AuthProvider = ({ children }) => {
 
@@ -20,11 +18,16 @@ export const AuthProvider = ({ children }) => {
 
         if (savedToken && savedUser) {
 
-            setToken(savedToken);
-            setUser(JSON.parse(savedUser));
+            try {
+                setToken(savedToken);
+                setUser(JSON.parse(savedUser));
+            } catch (error) {
+                console.error('Error loading saved login:', error);
 
-            axios.defaults.headers.common['Authorization'] =
-                `Bearer ${savedToken}`;
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+            }
+
         }
 
         setLoading(false);
@@ -41,16 +44,14 @@ export const AuthProvider = ({ children }) => {
         setToken(data.token);
         setUser(data.user);
 
-        axios.defaults.headers.common['Authorization'] =
-            `Bearer ${data.token}`;
     };
 
 
     // REGISTER
     const register = async (userData) => {
 
-        const response = await axios.post(
-            `${API_URL}/register`,
+        const response = await API.post(
+            '/users/register',
             userData
         );
 
@@ -66,8 +67,8 @@ export const AuthProvider = ({ children }) => {
     // VERIFY EMAIL
     const verifyEmail = async (email, otp) => {
 
-        const response = await axios.post(
-            `${API_URL}/verify-email`,
+        const response = await API.post(
+            '/users/verify-email',
             { email, otp }
         );
 
@@ -80,8 +81,8 @@ export const AuthProvider = ({ children }) => {
     // RESEND EMAIL VERIFICATION OTP
     const resendVerificationOTP = async (email) => {
 
-        const response = await axios.post(
-            `${API_URL}/resend-otp`,
+        const response = await API.post(
+            '/users/resend-otp',
             { email }
         );
 
@@ -92,8 +93,8 @@ export const AuthProvider = ({ children }) => {
     // LOGIN
     const login = async (email, password) => {
 
-        const response = await axios.post(
-            `${API_URL}/login`,
+        const response = await API.post(
+            '/users/login',
             { email, password }
         );
 
@@ -103,14 +104,11 @@ export const AuthProvider = ({ children }) => {
     };
 
 
-    // ================= PASSWORD RESET =================
-
-
     // FORGOT PASSWORD
     const forgotPassword = async (email) => {
 
-        const response = await axios.post(
-            `${API_URL}/forgot-password`,
+        const response = await API.post(
+            '/users/forgot-password',
             { email }
         );
 
@@ -121,8 +119,8 @@ export const AuthProvider = ({ children }) => {
     // VERIFY PASSWORD RESET OTP
     const verifyResetOTP = async (email, otp) => {
 
-        const response = await axios.post(
-            `${API_URL}/verify-reset-otp`,
+        const response = await API.post(
+            '/users/verify-reset-otp',
             { email, otp }
         );
 
@@ -133,8 +131,8 @@ export const AuthProvider = ({ children }) => {
     // RESEND PASSWORD RESET OTP
     const resendResetOTP = async (email) => {
 
-        const response = await axios.post(
-            `${API_URL}/resend-reset-otp`,
+        const response = await API.post(
+            '/users/resend-reset-otp',
             { email }
         );
 
@@ -149,8 +147,8 @@ export const AuthProvider = ({ children }) => {
         confirmPassword
     ) => {
 
-        const response = await axios.post(
-            `${API_URL}/reset-password`,
+        const response = await API.post(
+            '/users/reset-password',
             {
                 email,
                 newPassword,
@@ -171,7 +169,6 @@ export const AuthProvider = ({ children }) => {
         setUser(null);
         setToken(null);
 
-        delete axios.defaults.headers.common['Authorization'];
     };
 
 

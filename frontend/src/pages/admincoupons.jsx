@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 
 import {
     Tag,
@@ -14,8 +14,6 @@ import {
 import './admincoupons.css';
 import AdminLogo from '../components/adminlogo';
 
-const API_URL = 'http://localhost:5000/api/coupons';
-
 const initialForm = {
     code: '',
     description: '',
@@ -29,6 +27,7 @@ const initialForm = {
 };
 
 function AdminCoupons() {
+
     const [coupons, setCoupons] = useState([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState('');
@@ -37,19 +36,14 @@ function AdminCoupons() {
 
     const [form, setForm] = useState(initialForm);
 
-    // GET AUTH CONFIGURATION
-    const getAuthConfig = () => ({
-        headers: {
-            Authorization: `Bearer ${localStorage.getItem('token')}`
-        }
-    });
-
     // FETCH ALL COUPONS
     const fetchCoupons = async () => {
+
         try {
+
             setLoading(true);
 
-            const response = await axios.get(API_URL);
+            const response = await API.get('/coupons');
 
             const couponList =
                 response.data.coupons ||
@@ -59,15 +53,20 @@ function AdminCoupons() {
             setCoupons(Array.isArray(couponList) ? couponList : []);
 
         } catch (error) {
+
             console.error('Fetch Coupons Error:', error);
 
             alert(
                 error.response?.data?.message ||
                 'Unable to fetch coupons.'
             );
+
         } finally {
+
             setLoading(false);
+
         }
+
     };
 
     useEffect(() => {
@@ -76,16 +75,19 @@ function AdminCoupons() {
 
     // HANDLE INPUT CHANGES
     const handleChange = (e) => {
+
         const { name, value, type, checked } = e.target;
 
         setForm((previous) => ({
             ...previous,
             [name]: type === 'checkbox' ? checked : value
         }));
+
     };
 
     // CREATE COUPON
     const handleSubmit = async (e) => {
+
         e.preventDefault();
 
         if (!form.code.trim()) {
@@ -111,17 +113,20 @@ function AdminCoupons() {
             return;
         }
 
-        if (Number(form.minOrderAmount) < 0 ||
+        if (
+            Number(form.minOrderAmount) < 0 ||
             Number(form.maxDiscount) < 0 ||
-            Number(form.usageLimit) < 0) {
+            Number(form.usageLimit) < 0
+        ) {
             alert('Amount and usage limit cannot be negative.');
             return;
         }
 
         try {
+
             setSaving(true);
 
-            // IMPORTANT: Backend field name is "code"
+            // BACKEND FIELD NAME IS "code"
             const couponData = {
                 code: form.code.trim().toUpperCase(),
                 description: form.description.trim(),
@@ -136,10 +141,9 @@ function AdminCoupons() {
 
             console.log('Coupon Request Data:', couponData);
 
-            const response = await axios.post(
-                `${API_URL}/add`,
-                couponData,
-                getAuthConfig()
+            const response = await API.post(
+                '/coupons/add',
+                couponData
             );
 
             console.log('Coupon Created:', response.data);
@@ -152,6 +156,7 @@ function AdminCoupons() {
             await fetchCoupons();
 
         } catch (error) {
+
             console.error(
                 'Create Coupon Error:',
                 error.response?.data || error
@@ -163,12 +168,16 @@ function AdminCoupons() {
             );
 
         } finally {
+
             setSaving(false);
+
         }
+
     };
 
     // DELETE COUPON
     const handleDelete = async (id) => {
+
         const confirmDelete = window.confirm(
             'Are you sure you want to delete this coupon?'
         );
@@ -176,10 +185,8 @@ function AdminCoupons() {
         if (!confirmDelete) return;
 
         try {
-            await axios.delete(
-                `${API_URL}/${id}`,
-                getAuthConfig()
-            );
+
+            await API.delete(`/coupons/${id}`);
 
             setCoupons((previous) =>
                 previous.filter((coupon) => coupon._id !== id)
@@ -188,6 +195,7 @@ function AdminCoupons() {
             alert('Coupon deleted successfully.');
 
         } catch (error) {
+
             console.error(
                 'Delete Coupon Error:',
                 error.response?.data || error
@@ -197,7 +205,9 @@ function AdminCoupons() {
                 error.response?.data?.message ||
                 'Failed to delete coupon.'
             );
+
         }
+
     };
 
     // SEARCH COUPONS
@@ -209,9 +219,11 @@ function AdminCoupons() {
 
     // FORMAT DATE
     const formatDate = (date) => {
+
         if (!date) return 'N/A';
 
         return new Date(date).toLocaleDateString('en-IN');
+
     };
 
     // COUPON STATISTICS
@@ -226,14 +238,17 @@ function AdminCoupons() {
     ).length;
 
     if (loading) {
+
         return (
             <div className="coupon-loading">
                 Loading coupons...
             </div>
         );
+
     }
 
     return (
+
         <div className="admin-coupons-page">
 
             {/* SIDEBAR */}
@@ -621,7 +636,9 @@ function AdminCoupons() {
             )}
 
         </div>
+
     );
+
 }
 
 export default AdminCoupons;

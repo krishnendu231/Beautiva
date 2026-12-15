@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import API from '../api/axios';
 
 import {
     Search,
@@ -42,9 +42,8 @@ function Navbar() {
     const [suggestions, setSuggestions] = useState([]);
     const [showSuggestions, setShowSuggestions] = useState(false);
 
-    const NOTIFICATION_API = 'http://localhost:5000/api/notifications';
-    const PRODUCT_API = 'http://localhost:5000/api/products';
-
+   const NOTIFICATION_API = '/notifications';
+    const PRODUCT_API = '/products';
     const isAdmin = user?.role === 'admin';
 
     // CALCULATE TOTAL BAG QUANTITY
@@ -89,11 +88,7 @@ function Navbar() {
                 return;
             }
 
-            const response = await axios.get(NOTIFICATION_API, {
-                headers: {
-                    Authorization: `Bearer ${authToken}`
-                }
-            });
+           const response = await API.get(NOTIFICATION_API);
 
             setUnreadCount(response.data.unreadCount || 0);
 
@@ -148,7 +143,7 @@ function Navbar() {
 
             try {
 
-                const response = await axios.get(PRODUCT_API);
+                const response = await API.get(PRODUCT_API);
 
                 const data = response.data;
 

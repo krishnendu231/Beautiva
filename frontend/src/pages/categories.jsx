@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 
 import Navbar from '../components/navbar';
 import CategoryCard from '../components/Categorycard';
@@ -24,15 +24,22 @@ function Categories() {
 
         try {
 
-            const response = await axios.get(
-                'http://localhost:5000/api/categories'
-            );
+            const response = await API.get('/categories');
 
-            setCategories(response.data.data || []);
+            const categoryList = Array.isArray(response.data)
+                ? response.data
+                : response.data.data || response.data.categories || [];
+
+            setCategories(
+                categoryList.filter(category => category.isActive !== false)
+            );
 
         } catch (error) {
 
-            console.error('Category Fetch Error:', error);
+            console.error(
+                'Category Fetch Error:',
+                error.response?.data || error.message
+            );
 
             setError('Unable to load categories. Please try again later.');
 

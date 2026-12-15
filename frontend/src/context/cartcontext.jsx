@@ -1,32 +1,20 @@
 import { createContext, useContext, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 
 const CartContext = createContext();
 
-const API_URL = 'http://localhost:5000/api/cart';
+const API_URL = '/cart';
 
 export const CartProvider = ({ children }) => {
 
     const [cart, setCart] = useState({ items: [] });
 
-    // AUTHORIZATION HEADER
-    const getAuthConfig = () => {
-        const token = localStorage.getItem('token');
-
-        return {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        };
-    };
-
     // ADD TO CART
     const addToCart = async (productId, quantity = 1) => {
         try {
-            const response = await axios.post(
+            const response = await API.post(
                 `${API_URL}/add`,
-                { productId, quantity },
-                getAuthConfig()
+                { productId, quantity }
             );
 
             setCart(response.data.cart || { items: [] });
@@ -42,10 +30,7 @@ export const CartProvider = ({ children }) => {
     // GET CART
     const getCart = async () => {
         try {
-            const response = await axios.get(
-                `${API_URL}/`,
-                getAuthConfig()
-            );
+            const response = await API.get(`${API_URL}/`);
 
             setCart(response.data.cart || { items: [] });
 
@@ -65,10 +50,9 @@ export const CartProvider = ({ children }) => {
     // UPDATE QUANTITY
     const updateQuantity = async (productId, quantity) => {
         try {
-            const response = await axios.put(
+            const response = await API.put(
                 `${API_URL}/items/${productId}`,
-                { quantity },
-                getAuthConfig()
+                { quantity }
             );
 
             setCart(response.data.cart || { items: [] });
@@ -84,9 +68,8 @@ export const CartProvider = ({ children }) => {
     // REMOVE PRODUCT
     const removeFromCart = async (productId) => {
         try {
-            const response = await axios.delete(
-                `${API_URL}/items/${productId}`,
-                getAuthConfig()
+            const response = await API.delete(
+                `${API_URL}/items/${productId}`
             );
 
             setCart(response.data.cart || { items: [] });
@@ -102,10 +85,7 @@ export const CartProvider = ({ children }) => {
     // CLEAR CART AFTER ORDER
     const clearCart = async () => {
         try {
-            await axios.delete(
-                `${API_URL}/`,
-                getAuthConfig()
-            );
+            await API.delete(`${API_URL}/`);
 
             setCart({ items: [] });
 

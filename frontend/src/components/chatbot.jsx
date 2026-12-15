@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
-import { Bot, X, Sparkles } from 'lucide-react';
-import './chatbot.css';
+import API from '../api/axios';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+import { Bot, X } from 'lucide-react';
+
+import './chatbot.css';
 
 function Chatbot() {
 
@@ -24,7 +24,7 @@ function Chatbot() {
 
     const messagesEndRef = useRef(null);
 
-    // Scroll to latest message
+    // SCROLL TO LATEST MESSAGE
     useEffect(() => {
 
         messagesEndRef.current?.scrollIntoView({
@@ -33,7 +33,7 @@ function Chatbot() {
 
     }, [messages, loading]);
 
-    // Send message to backend
+    // SEND MESSAGE TO BACKEND
     const sendMessage = async (e) => {
 
         if (e) e.preventDefault();
@@ -57,8 +57,8 @@ function Chatbot() {
 
         try {
 
-            const response = await axios.post(
-                `${API_URL}/api/chatbot/message`,
+            const response = await API.post(
+                '/chatbot/message',
                 {
                     message: userMessage
                 }
@@ -101,7 +101,7 @@ function Chatbot() {
         }
     };
 
-    // Close chatbot
+    // CLOSE CHATBOT
     const closeChatbot = () => {
         setIsOpen(false);
     };
@@ -110,7 +110,7 @@ function Chatbot() {
 
         <div className="beautiva-chatbot-container">
 
-            {/* ================= CHAT WINDOW ================= */}
+            {/* CHAT WINDOW */}
 
             {isOpen && (
 
@@ -122,9 +122,10 @@ function Chatbot() {
 
                         <div className="beautiva-chat-header-info">
 
-                           <div className="beautiva-chat-avatar">
-                            <Bot size={24} />
-                        </div>
+                            <div className="beautiva-chat-avatar">
+                                <Bot size={24} />
+                            </div>
+
                             <div>
                                 <h3>Beautiva Assistant</h3>
 
@@ -314,17 +315,21 @@ function Chatbot() {
 
             )}
 
-            {/* ================= FLOATING BUTTON ================= */}
+            {/* FLOATING BUTTON */}
 
-           <button
-            className={`beautiva-chat-toggle ${
-                isOpen ? 'chat-toggle-active' : ''
-            }`}
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? 'Close chatbot' : 'Open Beautiva Beauty Assistant'}
-        >
-            {isOpen ? <X size={27} /> : <Bot size={30} />}
-        </button>
+            <button
+                className={`beautiva-chat-toggle ${
+                    isOpen ? 'chat-toggle-active' : ''
+                }`}
+                onClick={() => setIsOpen(!isOpen)}
+                aria-label={
+                    isOpen
+                        ? 'Close chatbot'
+                        : 'Open Beautiva Beauty Assistant'
+                }
+            >
+                {isOpen ? <X size={27} /> : <Bot size={30} />}
+            </button>
 
         </div>
 

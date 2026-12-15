@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import { MapPin, Plus } from 'lucide-react';
+
+import API from '../api/axios';
 
 import Navbar from '../components/navbar';
 import Footer from '../components/footer';
@@ -23,8 +24,6 @@ function Checkout() {
 
     const { cart, clearCart } = useCart();
 
-    const API_URL = 'http://localhost:5000';
-
     const [addresses, setAddresses] = useState([]);
     const [selectedAddress, setSelectedAddress] = useState('');
     const [addressLoading, setAddressLoading] = useState(true);
@@ -40,14 +39,6 @@ function Checkout() {
     const [couponMessage, setCouponMessage] = useState('');
 
     const items = cart?.items || [];
-
-    // JWT AUTHORIZATION CONFIG
-    const getAuthConfig = () => ({
-        headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        }
-    });
 
     // LOAD RAZORPAY CHECKOUT SCRIPT
     const loadRazorpayScript = () => {
@@ -96,14 +87,10 @@ function Checkout() {
                 setAddressLoading(true);
                 setError('');
 
-                const response = await axios.get(
-                    `${API_URL}/api/addresses/`,
-                    getAuthConfig()
-                );
+                const response = await API.get('/addresses/');
 
                 console.log('Address API Response:', response.data);
 
-                // SUPPORT BOTH ARRAY AND OBJECT RESPONSES
                 const savedAddresses = Array.isArray(response.data)
                     ? response.data
                     : response.data.addresses || [];
@@ -225,8 +212,8 @@ function Checkout() {
             setCouponMessage('');
             setAppliedCoupon(null);
 
-            const response = await axios.post(
-                `${API_URL}/api/coupons/validate`,
+            const response = await API.post(
+                '/coupons/validate',
                 {
                     code: couponCode.trim(),
                     orderAmount: totalAmount
@@ -335,10 +322,9 @@ function Checkout() {
             shippingAddress
         };
 
-        const response = await axios.post(
-            `${API_URL}/api/orders/place`,
-            orderData,
-            getAuthConfig()
+        const response = await API.post(
+            '/orders/place',
+            orderData
         );
 
         console.log('COD Order Response:', response.data);
@@ -365,15 +351,16 @@ function Checkout() {
         let paymentResponse;
 
         try {
-            paymentResponse = await axios.post(
-                `${API_URL}/api/orders/create-payment`,
+
+            paymentResponse = await API.post(
+                '/orders/create-payment',
                 {
                     couponCode: couponCodeValue
-                },
-                getAuthConfig()
+                }
             );
+
         } catch (error) {
-            // Log the actual backend response for debugging.
+
             console.error('Razorpay Order Creation Failed:', {
                 status: error.response?.status,
                 response: error.response?.data,
@@ -389,6 +376,7 @@ function Checkout() {
                 backendMessage ||
                 `Unable to create Razorpay order (HTTP ${error.response?.status || 'network error'}). Check the backend terminal for the Razorpay error.`
             );
+
         }
 
         const paymentData = paymentResponse.data;
@@ -430,8 +418,8 @@ function Checkout() {
                 try {
 
                     // VERIFY PAYMENT ON BACKEND
-                    const verifyResponse = await axios.post(
-                        `${API_URL}/api/orders/verify-payment`,
+                    const verifyResponse = await API.post(
+                        '/orders/verify-payment',
                         {
                             razorpay_order_id:
                                 razorpayResponse.razorpay_order_id,
@@ -445,8 +433,7 @@ function Checkout() {
                             shippingAddress,
 
                             couponCode: couponCodeValue
-                        },
-                        getAuthConfig()
+                        }
                     );
 
                     console.log(

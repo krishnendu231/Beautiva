@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 import { Link, useLocation } from 'react-router-dom';
 
 import {
@@ -31,8 +31,6 @@ import { useAuth } from '../context/authcontext';
 import AdminLogo from '../components/adminlogo';
 
 import './admininventory.css';
-
-const API_URL = 'http://localhost:5000/api/inventory';
 
 function AdminInventory() {
 
@@ -67,10 +65,6 @@ function AdminInventory() {
     const [saving, setSaving] = useState(false);
     const [message, setMessage] = useState('');
 
-    const headers = {
-        Authorization: `Bearer ${token}`
-    };
-
     // SIDEBAR LINKS
     const navigationLinks = [
         { title: 'Dashboard', path: '/admin/dashboard', icon: <LayoutDashboard size={19} /> },
@@ -89,7 +83,7 @@ function AdminInventory() {
     // FETCH INVENTORY OVERVIEW
     const fetchOverview = async () => {
         try {
-            const response = await axios.get(`${API_URL}/overview`, { headers });
+            const response = await API.get('/inventory/overview');
 
             setOverview(
                 response.data.overview || {
@@ -114,8 +108,7 @@ function AdminInventory() {
             if (search.trim()) params.search = search.trim();
             if (status) params.status = status;
 
-            const response = await axios.get(API_URL, {
-                headers,
+            const response = await API.get('/inventory', {
                 params
             });
 
@@ -247,14 +240,13 @@ function AdminInventory() {
             setSaving(true);
             setMessage('');
 
-            await axios.patch(
-                `${API_URL}/${selectedProduct._id}/adjust`,
+            await API.patch(
+                `/inventory/${selectedProduct._id}/adjust`,
                 {
                     action: adjustment.action,
                     quantity,
                     note: adjustment.note
-                },
-                { headers }
+                }
             );
 
             closeAdjustModal();
@@ -279,11 +271,11 @@ function AdminInventory() {
         setHistory([]);
         setHistoryModal(true);
         setHistoryLoading(true);
+        setMessage('');
 
         try {
-            const response = await axios.get(
-                `${API_URL}/${product._id}/history`,
-                { headers }
+            const response = await API.get(
+                `/inventory/${product._id}/history`
             );
 
             setHistory(
@@ -295,6 +287,7 @@ function AdminInventory() {
 
         } catch (err) {
             console.error('Stock History Error:', err);
+
             setMessage(
                 err.response?.data?.message ||
                 'Unable to load stock history.'
@@ -305,6 +298,7 @@ function AdminInventory() {
         }
     };
 
+    // FORMAT DATE
     const formatDate = (date) => {
         if (!date) return 'N/A';
 
@@ -317,6 +311,7 @@ function AdminInventory() {
         });
     };
 
+    // STATISTICS CARDS
     const statCards = [
         {
             title: 'Total Products',
@@ -429,6 +424,7 @@ function AdminInventory() {
                     <div className="inventory-alert success-alert">
                         <CheckCircle size={19} />
                         {message}
+
                         <button onClick={() => setMessage('')}>
                             <X size={16} />
                         </button>

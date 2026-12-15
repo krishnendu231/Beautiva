@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 import { Search } from 'lucide-react';
 
 import Navbar from '../components/navbar';
@@ -8,7 +8,7 @@ import BrandCard from '../components/brandcard';
 
 import './brands.css';
 
-const API_URL = 'http://localhost:5000/api/brands';
+const API_URL = '/brands';
 
 function Brands() {
     const [brands, setBrands] = useState([]);
@@ -25,7 +25,7 @@ function Brands() {
             setLoading(true);
             setError('');
 
-            const response = await axios.get(API_URL);
+            const response = await API.get(API_URL);
 
             const brandData = response.data.brands || [];
 
@@ -34,8 +34,13 @@ function Brands() {
             );
 
         } catch (err) {
-            console.error('Error fetching brands:', err);
+            console.error(
+                'Error fetching brands:',
+                err.response?.data || err.message
+            );
+
             setError('Unable to load brands. Please try again.');
+
         } finally {
             setLoading(false);
         }

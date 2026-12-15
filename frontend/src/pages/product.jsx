@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, Star } from 'lucide-react';
-import axios from 'axios';
+
+import API from '../api/axios';
 
 import Navbar from '../components/navbar';
 import Footer from '../components/footer';
@@ -60,9 +61,7 @@ function Products() {
                 setLoading(true);
                 setError('');
 
-                const response = await axios.get(
-                    'http://localhost:5000/api/products'
-                );
+                const response = await API.get('/products');
 
                 const data = response.data;
 
@@ -101,11 +100,17 @@ function Products() {
 
             try {
 
-                const response = await axios.get(
-                    'http://localhost:5000/api/categories'
-                );
+                const response = await API.get('/categories');
 
-                setCategories(response.data.data || []);
+                const data = response.data;
+
+                const categoryList = Array.isArray(data)
+                    ? data
+                    : data.data || data.categories || [];
+
+                setCategories(
+                    categoryList.filter(category => category.isActive !== false)
+                );
 
             } catch (err) {
 
@@ -141,8 +146,8 @@ function Products() {
 
                         try {
 
-                            const response = await axios.get(
-                                `http://localhost:5000/api/reviews/product/${product._id}`
+                            const response = await API.get(
+                                `/reviews/product/${product._id}`
                             );
 
                             return {
@@ -178,10 +183,12 @@ function Products() {
                     const ratingMap = {};
 
                     ratingResults.forEach(item => {
+
                         ratingMap[item.productId] = {
                             averageRating: item.averageRating,
                             totalReviews: item.totalReviews
                         };
+
                     });
 
                     setProductRatings(ratingMap);

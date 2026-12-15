@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
 import { Link } from 'react-router-dom';
+
+import API from '../api/axios';
 
 import Navbar from '../components/navbar';
 import Footer from '../components/footer';
@@ -35,14 +36,7 @@ function MyOrders() {
 
             try {
 
-                const response = await axios.get(
-                    'http://localhost:5000/api/orders/user',
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        }
-                    }
-                );
+                const response = await API.get('/orders/user');
 
                 const orderData = response.data.orders || [];
 

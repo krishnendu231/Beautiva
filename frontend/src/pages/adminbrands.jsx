@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 import { Link } from 'react-router-dom';
 
 import {
@@ -20,8 +20,6 @@ import { useAuth } from '../context/authcontext';
 
 import './adminbrands.css';
 import AdminLogo from '../components/adminlogo';
-
-const API_URL = 'http://localhost:5000/api/brands';
 
 function AdminBrands() {
 
@@ -49,12 +47,6 @@ function AdminBrands() {
 
     const [formData, setFormData] = useState(initialForm);
 
-    const authConfig = {
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
-    };
-
     // CLEAN UP TEMPORARY IMAGE PREVIEW
     useEffect(() => {
 
@@ -69,7 +61,7 @@ function AdminBrands() {
 
         try {
 
-            const response = await axios.get(API_URL);
+            const response = await API.get('/brands');
 
             setBrands(response.data.brands || []);
 
@@ -212,20 +204,18 @@ function AdminBrands() {
 
             if (editingId) {
 
-                await axios.put(
-                    `${API_URL}/${editingId}`,
-                    brandData,
-                    authConfig
+                await API.put(
+                    `/brands/${editingId}`,
+                    brandData
                 );
 
                 setSuccess('Brand updated successfully!');
 
             } else {
 
-                await axios.post(
-                    `${API_URL}/add`,
-                    brandData,
-                    authConfig
+                await API.post(
+                    '/brands/add',
+                    brandData
                 );
 
                 setSuccess('Brand added successfully!');
@@ -270,10 +260,7 @@ function AdminBrands() {
 
         try {
 
-            await axios.delete(
-                `${API_URL}/${brandId}`,
-                authConfig
-            );
+            await API.delete(`/brands/${brandId}`);
 
             setSuccess('Brand deleted successfully!');
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
+
 import {
     Plus,
     Pencil,
@@ -17,8 +18,6 @@ import Footer from '../components/footer';
 import AdminLogo from '../components/adminlogo';
 
 import './adminbanners.css';
-
-const API_URL = 'http://localhost:5000/api/banners';
 
 function AdminBanners() {
 
@@ -38,22 +37,12 @@ function AdminBanners() {
         displayOrder: 0
     });
 
-    const getConfig = () => {
-        const token = localStorage.getItem('token');
-
-        return {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        };
-    };
-
     // FETCH ALL BANNERS
     const fetchBanners = async () => {
         try {
             setLoading(true);
 
-            const response = await axios.get(API_URL, getConfig());
+            const response = await API.get('/banners');
 
             setBanners(response.data.banners || []);
 
@@ -137,18 +126,16 @@ function AdminBanners() {
 
         try {
             if (editingId) {
-                await axios.put(
-                    `${API_URL}/${editingId}`,
-                    payload,
-                    getConfig()
+                await API.put(
+                    `/banners/${editingId}`,
+                    payload
                 );
 
                 alert('Banner updated successfully!');
             } else {
-                await axios.post(
-                    API_URL,
-                    payload,
-                    getConfig()
+                await API.post(
+                    '/banners',
+                    payload
                 );
 
                 alert('Banner created successfully!');
@@ -166,10 +153,9 @@ function AdminBanners() {
     // TOGGLE BANNER STATUS
     const handleToggle = async (id) => {
         try {
-            await axios.patch(
-                `${API_URL}/${id}/toggle`,
-                {},
-                getConfig()
+            await API.patch(
+                `/banners/${id}/toggle`,
+                {}
             );
 
             fetchBanners();
@@ -189,10 +175,7 @@ function AdminBanners() {
         if (!confirmDelete) return;
 
         try {
-            await axios.delete(
-                `${API_URL}/${id}`,
-                getConfig()
-            );
+            await API.delete(`/banners/${id}`);
 
             alert('Banner deleted successfully!');
             fetchBanners();
@@ -212,6 +195,7 @@ function AdminBanners() {
                 <div className="admin-banners-header">
                     <div>
                         <AdminLogo />
+
                         <span className="admin-banners-label">
                             ADMIN PANEL
                         </span>
@@ -234,6 +218,7 @@ function AdminBanners() {
                 </div>
 
                 {/* STATISTICS */}
+
                 <div className="banner-stats">
 
                     <div className="banner-stat-card">
@@ -267,6 +252,7 @@ function AdminBanners() {
                 </div>
 
                 {/* FORM */}
+
                 {showForm && (
                     <div className="banner-form-card">
 
@@ -376,9 +362,11 @@ function AdminBanners() {
                             </div>
 
                             {/* IMAGE PREVIEW */}
+
                             {formData.image && (
                                 <div className="banner-image-preview">
                                     <p>Image Preview</p>
+
                                     <img
                                         src={formData.image}
                                         alt="Banner preview"
@@ -417,6 +405,7 @@ function AdminBanners() {
                 )}
 
                 {/* BANNER LIST */}
+
                 <div className="banner-list-header">
                     <h2>All Banners</h2>
 
@@ -433,19 +422,24 @@ function AdminBanners() {
                     <div className="banner-loading">
                         Loading banners...
                     </div>
+
                 ) : banners.length === 0 ? (
                     <div className="banner-empty">
                         <Image size={45} />
                         <h3>No banners found</h3>
                         <p>Create your first homepage banner.</p>
                     </div>
+
                 ) : (
 
                     <div className="banner-list">
 
                         {banners.map((banner) => (
 
-                            <div className="admin-banner-card" key={banner._id}>
+                            <div
+                                className="admin-banner-card"
+                                key={banner._id}
+                            >
 
                                 <div className="admin-banner-image">
                                     <img

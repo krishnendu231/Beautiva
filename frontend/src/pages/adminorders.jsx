@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 import { Link } from 'react-router-dom';
 
 import {
@@ -16,8 +16,6 @@ import {
 import { useAuth } from '../context/authcontext';
 import './adminorders.css';
 import AdminLogo from '../components/adminlogo';
-
-const API_URL = 'http://localhost:5000/api';
 
 function AdminOrders() {
 
@@ -51,14 +49,7 @@ function AdminOrders() {
             setLoading(true);
             setError('');
 
-            const response = await axios.get(
-                `${API_URL}/orders/admin/all`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
+            const response = await API.get('/orders/admin/all');
 
             setOrders(response.data.orders || []);
 
@@ -135,15 +126,10 @@ function AdminOrders() {
 
             setUpdatingOrder(orderId);
 
-            const response = await axios.put(
-                `${API_URL}/orders/${orderId}/status`,
+            const response = await API.put(
+                `/orders/${orderId}/status`,
                 {
                     orderStatus: newStatus
-                },
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
                 }
             );
 
@@ -180,19 +166,27 @@ function AdminOrders() {
 
     };
 
+    // FORMAT DATE
     const formatDate = (date) => {
+
+        if (!date) return 'N/A';
+
         return new Date(date).toLocaleDateString('en-IN', {
             day: 'numeric',
             month: 'short',
             year: 'numeric'
         });
+
     };
 
+    // FORMAT AMOUNT
     const formatAmount = (amount) => {
+
         return Number(amount || 0).toLocaleString('en-IN', {
             style: 'currency',
             currency: 'INR'
         });
+
     };
 
     if (user?.role !== 'admin') {

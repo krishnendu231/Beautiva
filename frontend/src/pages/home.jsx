@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 import { Link } from 'react-router-dom';
 
 import {
@@ -55,38 +55,31 @@ function Home() {
         }
     ];
 
-    // ==========================================
-    // FETCH CATEGORIES WITH ADMIN-UPLOADED IMAGES
-    // ==========================================
-
+    // FETCH CATEGORIES
     const fetchCategories = async () => {
 
         try {
 
-            const response = await axios.get(
-                'http://localhost:5000/api/categories'
-            );
+            const response = await API.get('/categories');
 
-            // Read categories directly from backend
             const categoryList = Array.isArray(response.data)
                 ? response.data
                 : response.data.data ||
                   response.data.categories ||
                   [];
 
-            // Keep only active categories
             const activeCategories = categoryList.filter(
                 category => category.isActive !== false
             );
-
-            // DO NOT FETCH PRODUCT IMAGES HERE
-            // Use only images uploaded from Admin Dashboard
 
             setCategories(activeCategories);
 
         } catch (error) {
 
-            console.error('Category Fetch Error:', error);
+            console.error(
+                'Category Fetch Error:',
+                error.response?.data || error.message
+            );
 
         } finally {
 
@@ -96,18 +89,12 @@ function Home() {
 
     };
 
-
-    // ==========================================
     // FETCH BRANDS
-    // ==========================================
-
     const fetchBrands = async () => {
 
         try {
 
-            const response = await axios.get(
-                'http://localhost:5000/api/brands'
-            );
+            const response = await API.get('/brands');
 
             const brandList = response.data.brands || [];
 
@@ -117,7 +104,10 @@ function Home() {
 
         } catch (error) {
 
-            console.error('Brand Fetch Error:', error);
+            console.error(
+                'Brand Fetch Error:',
+                error.response?.data || error.message
+            );
 
         } finally {
 
@@ -127,11 +117,7 @@ function Home() {
 
     };
 
-
-    // ==========================================
     // SCROLL BRAND CAROUSEL
-    // ==========================================
-
     const scrollBrands = (direction) => {
 
         if (!brandSliderRef.current) return;
@@ -146,18 +132,13 @@ function Home() {
 
     };
 
-
-    // ==========================================
     // FETCH DATA
-    // ==========================================
-
     useEffect(() => {
 
         fetchCategories();
         fetchBrands();
 
     }, []);
-
 
     return (
 
@@ -166,12 +147,9 @@ function Home() {
             <Navbar />
 
             {/* HERO BANNER */}
-
             <DynamicBanner />
 
-
             {/* PROMOTIONAL CAMPAIGNS */}
-
             <section className="home-campaign-section">
 
                 <div className="campaign-heading">
@@ -226,9 +204,7 @@ function Home() {
 
             </section>
 
-
             {/* SHOP BY CATEGORY */}
-
             <section className="home-category-section">
 
                 <div className="section-heading">
@@ -260,25 +236,18 @@ function Home() {
                             {displayedCategories.map(category => (
 
                                 <CategoryCard
-
                                     key={category._id}
-
                                     name={category.category_name}
-
                                     image={category.image}
-
                                     images={category.images || []}
-
                                     link={`/products?category=${encodeURIComponent(
                                         category.category_name
                                     )}`}
-
                                 />
 
                             ))}
 
                         </div>
-
 
                         {categories.length > 4 && (
 
@@ -307,14 +276,10 @@ function Home() {
 
             </section>
 
-
             {/* TRENDING PRODUCTS */}
-
             <ProductGrid />
 
-
             {/* POPULAR BEAUTY BRANDS */}
-
             <section className="home-brand-section">
 
                 <div className="brand-section-header">
@@ -342,7 +307,6 @@ function Home() {
 
                 </div>
 
-
                 {loadingBrands ? (
 
                     <p className="brand-message">
@@ -361,7 +325,6 @@ function Home() {
                             <ChevronLeft size={23} />
                         </button>
 
-
                         <div
                             className="brand-grid"
                             ref={brandSliderRef}
@@ -377,7 +340,6 @@ function Home() {
                             ))}
 
                         </div>
-
 
                         <button
                             className="brand-slider-arrow brand-next"
@@ -399,9 +361,7 @@ function Home() {
 
             </section>
 
-
             {/* FOOTER */}
-
             <Footer />
 
         </>

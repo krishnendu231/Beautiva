@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 import { Link } from 'react-router-dom';
 
 import {
@@ -21,8 +21,6 @@ import { useAuth } from '../context/authcontext';
 
 import './admincategories.css';
 import AdminLogo from '../components/adminlogo';
-
-const API_URL = 'http://localhost:5000/api/categories';
 
 function AdminCategories() {
 
@@ -47,13 +45,6 @@ function AdminCategories() {
         isActive: true
     });
 
-    const authConfig = {
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
-    };
-
-
     // FETCH CATEGORIES
     const fetchCategories = async () => {
 
@@ -61,7 +52,7 @@ function AdminCategories() {
 
             setLoading(true);
 
-            const response = await axios.get(API_URL);
+            const response = await API.get('/categories');
 
             setCategories(response.data.data || []);
 
@@ -82,11 +73,9 @@ function AdminCategories() {
 
     };
 
-
     useEffect(() => {
         fetchCategories();
     }, []);
-
 
     // HANDLE INPUT
     const handleChange = (e) => {
@@ -99,7 +88,6 @@ function AdminCategories() {
         });
 
     };
-
 
     // HANDLE MULTIPLE IMAGE SELECTION
     const handleImageChange = (e) => {
@@ -137,6 +125,7 @@ function AdminCategories() {
         if (totalImages > 10) {
 
             setError('You can upload a maximum of 10 new images at once.');
+
             e.target.value = '';
             return;
 
@@ -161,7 +150,6 @@ function AdminCategories() {
 
     };
 
-
     // REMOVE SELECTED IMAGE
     const removeSelectedImage = (index) => {
 
@@ -180,7 +168,6 @@ function AdminCategories() {
         );
 
     };
-
 
     // RESET FORM
     const resetForm = () => {
@@ -205,7 +192,6 @@ function AdminCategories() {
 
     };
 
-
     // OPEN ADD FORM
     const handleAdd = () => {
 
@@ -213,7 +199,6 @@ function AdminCategories() {
         setShowForm(true);
 
     };
-
 
     // OPEN EDIT FORM
     const handleEdit = (category) => {
@@ -247,7 +232,6 @@ function AdminCategories() {
 
     };
 
-
     // SAVE CATEGORY
     const handleSubmit = async (e) => {
 
@@ -275,30 +259,27 @@ function AdminCategories() {
 
             data.append('category_name', formData.category_name);
             data.append('description', formData.description);
-            data.append('isActive', formData.isActive);
+            data.append('isActive', String(formData.isActive));
 
             // APPEND ALL SELECTED IMAGES
             imageFiles.forEach(file => {
                 data.append('images', file);
             });
 
-
             if (editingId) {
 
-                await axios.put(
-                    `${API_URL}/${editingId}`,
-                    data,
-                    authConfig
+                await API.put(
+                    `/categories/${editingId}`,
+                    data
                 );
 
                 setSuccess('Category updated successfully!');
 
             } else {
 
-                await axios.post(
-                    API_URL,
-                    data,
-                    authConfig
+                await API.post(
+                    '/categories',
+                    data
                 );
 
                 setSuccess('Category added successfully!');
@@ -326,7 +307,6 @@ function AdminCategories() {
 
     };
 
-
     // DELETE CATEGORY
     const handleDelete = async (id) => {
 
@@ -341,10 +321,7 @@ function AdminCategories() {
             setError('');
             setSuccess('');
 
-            await axios.delete(
-                `${API_URL}/${id}`,
-                authConfig
-            );
+            await API.delete(`/categories/${id}`);
 
             setSuccess('Category deleted successfully!');
 
@@ -363,7 +340,6 @@ function AdminCategories() {
 
     };
 
-
     // TOGGLE CATEGORY STATUS
     const handleToggleStatus = async (category) => {
 
@@ -371,12 +347,11 @@ function AdminCategories() {
 
             const data = new FormData();
 
-            data.append('isActive', !category.isActive);
+            data.append('isActive', String(!category.isActive));
 
-            await axios.put(
-                `${API_URL}/${category._id}`,
-                data,
-                authConfig
+            await API.put(
+                `/categories/${category._id}`,
+                data
             );
 
             setSuccess('Category status updated successfully!');
@@ -393,7 +368,6 @@ function AdminCategories() {
         }
 
     };
-
 
     return (
 
@@ -454,7 +428,6 @@ function AdminCategories() {
 
             </aside>
 
-
             {/* MAIN CONTENT */}
             <main className="category-admin-main">
 
@@ -475,7 +448,6 @@ function AdminCategories() {
 
                 </header>
 
-
                 {/* MESSAGES */}
                 {error && (
                     <div className="category-message error">
@@ -488,7 +460,6 @@ function AdminCategories() {
                         {success}
                     </div>
                 )}
-
 
                 {/* CATEGORY FORM */}
                 {showForm && (
@@ -512,7 +483,6 @@ function AdminCategories() {
 
                         </div>
 
-
                         <form onSubmit={handleSubmit}>
 
                             <div className="category-form-grid">
@@ -533,7 +503,6 @@ function AdminCategories() {
 
                                 </div>
 
-
                                 {/* DESCRIPTION */}
                                 <div className="category-form-group">
 
@@ -549,7 +518,6 @@ function AdminCategories() {
                                     />
 
                                 </div>
-
 
                                 {/* EXISTING IMAGES */}
                                 {existingImages.length > 0 && (
@@ -591,7 +559,6 @@ function AdminCategories() {
 
                                 )}
 
-
                                 {/* MULTIPLE IMAGE UPLOAD */}
                                 <div className="category-form-group">
 
@@ -621,7 +588,6 @@ function AdminCategories() {
                                         />
 
                                     </label>
-
 
                                     {/* NEW IMAGE PREVIEWS */}
                                     {imagePreviews.length > 0 && (
@@ -664,7 +630,6 @@ function AdminCategories() {
 
                                 </div>
 
-
                                 {/* ACTIVE STATUS */}
                                 <div className="category-form-group category-checkbox">
 
@@ -685,7 +650,6 @@ function AdminCategories() {
 
                             </div>
 
-
                             {/* FORM ACTIONS */}
                             <div className="category-form-actions">
 
@@ -693,6 +657,7 @@ function AdminCategories() {
                                     type="button"
                                     className="category-cancel-btn"
                                     onClick={resetForm}
+                                    disabled={saving}
                                 >
                                     Cancel
                                 </button>
@@ -717,7 +682,6 @@ function AdminCategories() {
 
                 )}
 
-
                 {/* CATEGORY LIST */}
                 <section className="category-list-card">
 
@@ -732,7 +696,6 @@ function AdminCategories() {
                         </div>
 
                     </div>
-
 
                     {loading ? (
 
@@ -766,7 +729,6 @@ function AdminCategories() {
 
                                 </thead>
 
-
                                 <tbody>
 
                                     {categories.map((category) => (
@@ -795,18 +757,15 @@ function AdminCategories() {
 
                                             </td>
 
-
                                             <td>
                                                 <strong>
                                                     {category.category_name}
                                                 </strong>
                                             </td>
 
-
                                             <td className="category-description-cell">
                                                 {category.description}
                                             </td>
-
 
                                             <td>
 
@@ -822,7 +781,6 @@ function AdminCategories() {
                                                 </button>
 
                                             </td>
-
 
                                             <td>
 

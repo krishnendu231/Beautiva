@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 import { Link } from 'react-router-dom';
 import AdminLogo from '../components/adminlogo';
 
@@ -20,8 +20,6 @@ import {
 import { useAuth } from '../context/authcontext';
 import './admincustomers.css';
 
-const API_URL = 'http://localhost:5000/api';
-
 function AdminCustomers() {
 
     const { user, token } = useAuth();
@@ -34,19 +32,13 @@ function AdminCustomers() {
     const [error, setError] = useState('');
     const [selectedCustomer, setSelectedCustomer] = useState(null);
 
+    // FETCH CUSTOMERS
     const fetchCustomers = async () => {
         try {
             setLoading(true);
             setError('');
 
-            const response = await axios.get(
-                `${API_URL}/users/admin/all`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
+            const response = await API.get('/users/admin/all');
 
             setCustomers(response.data.customers || []);
 
@@ -90,7 +82,10 @@ function AdminCustomers() {
 
     }, [search, customers]);
 
+    // FORMAT DATE
     const formatDate = date => {
+        if (!date) return 'N/A';
+
         return new Date(date).toLocaleDateString('en-IN', {
             day: 'numeric',
             month: 'short',

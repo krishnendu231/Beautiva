@@ -1,32 +1,18 @@
 import { createContext, useContext, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
 
 const WishlistContext = createContext();
 
-const API_URL = 'http://localhost:5000/api/wishlist';
+const API_URL = '/wishlist';
 
 export const WishlistProvider = ({ children }) => {
 
     const [wishlist, setWishlist] = useState([]);
 
-    // AUTHORIZATION HEADER
-    const getAuthConfig = () => {
-        const token = localStorage.getItem('token');
-
-        return {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        };
-    };
-
     // GET WISHLIST
     const getWishlist = async () => {
         try {
-            const response = await axios.get(
-                API_URL,
-                getAuthConfig()
-            );
+            const response = await API.get(API_URL);
 
             const products = response.data.wishlist?.products || [];
 
@@ -48,11 +34,7 @@ export const WishlistProvider = ({ children }) => {
     // ADD TO WISHLIST
     const addToWishlist = async (productId) => {
         try {
-            await axios.post(
-                `${API_URL}/add`,
-                { productId },
-                getAuthConfig()
-            );
+            await API.post(`${API_URL}/add`, { productId });
 
             await getWishlist();
 
@@ -67,10 +49,7 @@ export const WishlistProvider = ({ children }) => {
     // REMOVE FROM WISHLIST
     const removeFromWishlist = async (productId) => {
         try {
-            await axios.delete(
-                `${API_URL}/${productId}`,
-                getAuthConfig()
-            );
+            await API.delete(`${API_URL}/${productId}`);
 
             await getWishlist();
 
@@ -85,10 +64,7 @@ export const WishlistProvider = ({ children }) => {
     // CLEAR WISHLIST
     const clearWishlist = async () => {
         try {
-            await axios.delete(
-                `${API_URL}/clear`,
-                getAuthConfig()
-            );
+            await API.delete(`${API_URL}/clear`);
 
             setWishlist([]);
 

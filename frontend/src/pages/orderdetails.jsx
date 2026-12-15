@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import axios from 'axios';
+
+import API from '../api/axios';
 
 import Navbar from '../components/navbar';
 import Footer from '../components/footer';
@@ -19,6 +20,7 @@ function OrderDetails() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [cancelling, setCancelling] = useState(false);
+
 
     // FETCH ORDER DETAILS
     useEffect(() => {
@@ -40,13 +42,8 @@ function OrderDetails() {
 
             try {
 
-                const response = await axios.get(
-                    `http://localhost:5000/api/orders/user/${orderId}`,
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        }
-                    }
+                const response = await API.get(
+                    `/orders/user/${orderId}`
                 );
 
                 setOrder(response.data.order || response.data);
@@ -122,18 +119,9 @@ function OrderDetails() {
 
             setCancelling(true);
 
-            const response = await axios.patch(
-
-                `http://localhost:5000/api/orders/user/${orderId}/cancel`,
-
-                {},
-
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-
+            const response = await API.patch(
+                `/orders/user/${orderId}/cancel`,
+                {}
             );
 
             setOrder(response.data.order);

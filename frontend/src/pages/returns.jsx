@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import API from '../api/axios';
+
 import {
     RotateCcw,
     Package,
@@ -13,8 +14,6 @@ import Navbar from '../components/navbar';
 import Footer from '../components/footer';
 
 import './returns.css';
-
-const API_URL = 'http://localhost:5000';
 
 const returnReasons = [
     'Damaged Product',
@@ -42,35 +41,19 @@ function Returns() {
 
     const [submitting, setSubmitting] = useState(false);
 
-    // AUTH CONFIGURATION
-    const getAuthConfig = () => {
-        const token = localStorage.getItem('token');
-
-        if (!token) {
-            throw new Error('Please login to continue.');
-        }
-
-        return {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        };
-    };
-
     // FETCH ORDERS AND RETURN REQUESTS
     const fetchData = async () => {
         try {
             setLoading(true);
             setError('');
 
-            const config = getAuthConfig();
-
             const [ordersResponse, returnsResponse] = await Promise.all([
-                axios.get(`${API_URL}/api/orders/user`, config),
-                axios.get(`${API_URL}/api/orders/user/returns`, config)
+                API.get('/orders/user'),
+                API.get('/orders/user/returns')
             ]);
 
             setOrders(ordersResponse.data.orders || []);
+
             setReturnRequests(
                 returnsResponse.data.returnRequests || []
             );
@@ -166,8 +149,6 @@ function Returns() {
             setError('');
             setSuccess('');
 
-            const config = getAuthConfig();
-
             const requestData = {
                 productId: selectedItem.productId,
                 quantity,
@@ -175,16 +156,16 @@ function Returns() {
                 description: formData.description.trim()
             };
 
-            console.log('Return Request URL:',
-                `${API_URL}/api/orders/user/${selectedItem.orderId}/return`
+            console.log(
+                'Return Request URL:',
+                `/orders/user/${selectedItem.orderId}/return`
             );
 
             console.log('Return Request Data:', requestData);
 
-            const response = await axios.post(
-                `${API_URL}/api/orders/user/${selectedItem.orderId}/return`,
-                requestData,
-                config
+            const response = await API.post(
+                `/orders/user/${selectedItem.orderId}/return`,
+                requestData
             );
 
             console.log('Return Request Success:', response.data);
@@ -238,11 +219,8 @@ function Returns() {
             setError('');
             setSuccess('');
 
-            const config = getAuthConfig();
-
-            const response = await axios.delete(
-                `${API_URL}/api/orders/user/${returnRequest.orderId}/return/${returnRequest._id}`,
-                config
+            const response = await API.delete(
+                `/orders/user/${returnRequest.orderId}/return/${returnRequest._id}`
             );
 
             setSuccess(

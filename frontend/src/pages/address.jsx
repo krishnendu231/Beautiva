@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
 import { MapPin, Pencil, Trash2, Star, Plus, X } from 'lucide-react';
+
+import API from '../api/axios';
 
 import Navbar from '../components/navbar';
 import Footer from '../components/footer';
@@ -13,13 +14,7 @@ function Addresses() {
 
     const { isAuthenticated, token, loading: authLoading } = useAuth();
 
-    const API_URL = 'http://localhost:5000/api/addresses';
-
-    const authConfig = {
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
-    };
+    const API_URL = '/addresses';
 
     const initialForm = {
         fullName: '',
@@ -57,10 +52,7 @@ function Addresses() {
             setLoading(true);
             setError('');
 
-            const response = await axios.get(
-                `${API_URL}/`,
-                authConfig
-            );
+            const response = await API.get(`${API_URL}/`);
 
             setAddresses(response.data.addresses || []);
 
@@ -74,8 +66,11 @@ function Addresses() {
             );
 
         } finally {
+
             setLoading(false);
+
         }
+
     };
 
 
@@ -146,20 +141,18 @@ function Addresses() {
 
             if (editingId) {
 
-                await axios.put(
+                await API.put(
                     `${API_URL}/${editingId}`,
-                    form,
-                    authConfig
+                    form
                 );
 
                 setMessage('Address updated successfully!');
 
             } else {
 
-                await axios.post(
+                await API.post(
                     `${API_URL}/add`,
-                    form,
-                    authConfig
+                    form
                 );
 
                 setMessage('Address added successfully!');
@@ -197,9 +190,8 @@ function Addresses() {
 
         try {
 
-            await axios.delete(
-                `${API_URL}/${id}`,
-                authConfig
+            await API.delete(
+                `${API_URL}/${id}`
             );
 
             setMessage('Address deleted successfully!');
@@ -225,10 +217,9 @@ function Addresses() {
 
         try {
 
-            await axios.put(
+            await API.put(
                 `${API_URL}/${id}/default`,
-                {},
-                authConfig
+                {}
             );
 
             setMessage('Default address updated!');
@@ -261,6 +252,7 @@ function Addresses() {
 
 
     return (
+
         <>
             <Navbar />
 
@@ -275,6 +267,7 @@ function Addresses() {
                     </div>
 
                     {isAuthenticated && (
+
                         <button
                             className="add-address-btn"
                             onClick={handleAdd}
@@ -282,21 +275,26 @@ function Addresses() {
                             <Plus size={18} />
                             Add New Address
                         </button>
+
                     )}
 
                 </div>
 
 
                 {message && (
+
                     <div className="address-success">
                         {message}
                     </div>
+
                 )}
 
                 {error && (
+
                     <div className="address-error">
                         {error}
                     </div>
+
                 )}
 
 
@@ -447,10 +445,12 @@ function Addresses() {
                                     </span>
 
                                     {address.isDefault && (
+
                                         <span className="default-badge">
                                             <Star size={14} />
                                             Default
                                         </span>
+
                                     )}
 
                                 </div>
@@ -492,12 +492,14 @@ function Addresses() {
                                     </button>
 
                                     {!address.isDefault && (
+
                                         <button
                                             onClick={() => handleDefault(address._id)}
                                         >
                                             <Star size={15} />
                                             Set Default
                                         </button>
+
                                     )}
 
                                 </div>
@@ -534,6 +536,7 @@ function Addresses() {
 
             <Footer />
         </>
+
     );
 
 }
